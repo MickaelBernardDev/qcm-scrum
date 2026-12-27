@@ -30,7 +30,7 @@ window.SP_BANKS.psk = [
         "Its velocity, the utilization of its people and its capacity",
         "Its scope, its cost and the reliability of its delivery dates",
         "Its speed, the size of its batches and the number of its states"], a: [0],
-    fr: "Le guide cite l'efficience, l'efficacité et la prévisibilité du processus. L'occupation des personnes n'en fait pas partie : chercher à occuper tout le monde dégrade souvent le flux.",
+    fr: "Le guide cite l'efficience, l'efficacité et la prévisibilité du processus. L'occupation des personnes n'en fait pas partie.",
     quote: "Kanban optimizes flow by improving the overall efficiency, effectiveness, and predictability of a process.", ref: "Flow and Empiricism" },
 
   { id: "k05", cat: "k_theory", q: "In a Scrum context, what does the guide describe as 'the Cycle Time through the feedback loop'?",
@@ -38,7 +38,7 @@ window.SP_BANKS.psk = [
         "The time a Developer needs to complete one task of the Sprint Backlog",
         "The delay between two releases of the product to its customers",
         "The duration of the Sprint Retrospective"], a: [0],
-    fr: "Scrum repose sur l'empirisme. Le guide relie le flux à la fréquence du cycle transparence, inspection, adaptation : plus cette boucle tourne vite, plus l'équipe apprend vite.",
+    fr: "Scrum repose sur l'empirisme. Le guide relie le flux à la fréquence du cycle transparence, inspection, adaptation. Des boucles plus courtes donnent à l'équipe davantage d'occasions d'apprendre et d'adapter son travail.",
     quote: "Key to empirical process control is the frequency of the transparency, inspection, and adaptation cycle - which we can also describe as the Cycle Time through the feedback loop.", ref: "Flow and Empiricism" },
 
   { id: "k06", cat: "k_theory", q: "When Kanban practices are applied to Scrum, what do they provide a focus on?",
@@ -66,7 +66,7 @@ window.SP_BANKS.psk = [
   { id: "k09", cat: "k_metrics", q: "Which of the following is NOT one of the four basic metrics of flow?",
     o: ["Velocity", "Work in Progress (WIP)", "Cycle Time", "Work Item Age", "Throughput"], a: [0],
     fr: "Les quatre mesures de base sont le WIP, le Cycle Time, le Work Item Age et le Throughput. La vélocité n'apparaît ni dans ce guide ni dans le Scrum Guide.",
-    quote: "The four basic metrics of flow that Scrum Teams using Kanban need to track are as follows:", ref: "The Basic Metrics of Flow" },
+    quote: "The four basic metrics of flow that Scrum Teams using Kanban need to track are as follows: Work in Progress (WIP) […] Cycle Time […] Work Item Age […] Throughput", ref: "The Basic Metrics of Flow" },
 
   { id: "k10", cat: "k_metrics", q: "What does the Work in Progress (WIP) metric count?",
     o: ["The work items that have been started but not finished",
@@ -92,7 +92,7 @@ window.SP_BANKS.psk = [
   { id: "k13", cat: "k_metrics", tf: true, q: "Work Item Age can be measured for work items that are already finished.",
     o: ["True", "False"], a: [1],
     fr: "Le Work Item Age ne concerne que les éléments encore en cours. Pour un élément terminé, la mesure est le Cycle Time.",
-    quote: "This applies only to items that are still in progress.", ref: "The Basic Metrics of Flow" },
+    quote: "Work Item Age: The amount of time between when a work item started and the current time. This applies only to items that are still in progress.", ref: "The Basic Metrics of Flow" },
 
   { id: "k14", cat: "k_metrics", q: "During a two-week Sprint, a Scrum Team finished twelve work items. What does this figure express?",
     o: ["Its Throughput: twelve items per Sprint",
@@ -125,13 +125,13 @@ window.SP_BANKS.psk = [
 
   { id: "k18", cat: "k_metrics", q: "A Scrum Team finds that its Cycle Times are too long. What is the first action it should consider?",
     o: ["Lowering its WIP", "Lengthening its Sprints", "Adding Developers to the team", "Splitting the work items into tasks"], a: [0],
-    fr: "D'après Little's Law, réduire le travail en cours est le premier levier pour raccourcir les Cycle Times. Ajouter des personnes ou allonger le Sprint ne s'attaque pas à cette relation.",
+    fr: "Le guide recommande d'envisager d'abord de réduire le WIP : à débit moyen constant, un WIP moyen plus faible correspond à un Cycle Time moyen plus court. Allonger le Sprint ne change rien à cette relation.",
     quote: "If cycle times are too long, the first action Scrum Teams should consider is lowering WIP.", ref: "Little’s Law" },
 
   { id: "k19", cat: "k_metrics", q: "Over several Sprints, a Scrum Team has an average WIP of twelve items and an average Throughput of four items per week. According to Little's Law, what is its approximate average Cycle Time?",
     o: ["Three weeks", "Forty-eight weeks", "Eight weeks", "One third of a week"], a: [0],
-    fr: "Little's Law, telle que le guide la donne : Cycle Time moyen = WIP moyen / Throughput moyen. Ici, 12 / 4 = 3 semaines. C'est une relation entre moyennes, pas une prévision pour un élément précis.",
-    quote: "Little’s Law reveals that in general, for a given process with a given throughput, the more things that you work on at any given time (on average), the longer it is going to take to finish those things (on average).", ref: "Little’s Law" },
+    fr: "Little's Law, telle que le guide la donne dans une figure : Cycle Time moyen = WIP moyen / Throughput moyen. Ici, 12 éléments / 4 éléments par semaine = 3 semaines. C'est une relation entre moyennes, pas une prévision pour un élément précis.",
+    quote: "Average Cycle Time = Average Work in Progress / Average Throughput […] Little’s Law reveals that in general, for a given process with a given throughput, the more things that you work on at any given time (on average), the longer it is going to take to finish those things (on average).", ref: "Little’s Law" },
 
   { id: "k20", cat: "k_metrics", q: "How does Little's Law show that flow theory relies on empiricism?",
     o: ["Flow data gives transparency into past flow and informs experiments to improve it",
@@ -154,7 +154,7 @@ window.SP_BANKS.psk = [
         "Active management of work items in progress",
         "Inspecting and adapting the team's Definition of Workflow"], a: [0],
     fr: "Les quatre pratiques sont : visualiser le workflow, limiter le WIP, gérer activement les éléments en cours, inspecter et adapter la Definition of Workflow. L'estimation n'en fait pas partie.",
-    quote: "Scrum Teams can achieve flow optimization by using the following four practices:", ref: "Kanban Practices" },
+    quote: "Scrum Teams can achieve flow optimization by using the following four practices: Visualization of the Workflow […] Limiting Work in Progress (WIP) […] Active management of work items in progress […] Inspecting and adapting the team’s Definition of Workflow", ref: "Kanban Practices" },
 
   { id: "k23", cat: "k_practices", q: "What is the Definition of Workflow?",
     o: ["The Scrum Team's explicit understanding of its policies for following the Kanban practices",
@@ -174,7 +174,7 @@ window.SP_BANKS.psk = [
 
   { id: "k25", cat: "k_practices", tf: true, q: "A Scrum Team's Definition of Workflow may cover flow outside of the Sprint.",
     o: ["True", "False"], a: [0],
-    fr: "La Definition of Workflow peut dépasser le Sprint et le Sprint Backlog, par exemple en couvrant l'affinement du Product Backlog en amont.",
+    fr: "La Definition of Workflow peut dépasser le Sprint et le Sprint Backlog, par exemple en couvrant l'affinement d'éléments du Product Backlog destinés à un Sprint ultérieur.",
     quote: "Note that the scope of the Definition of Workflow may span beyond the Sprint and the Sprint Backlog. For instance, a Scrum Team's Definition of Workflow may encompass flow inside and/or outside of the Sprint.", ref: "Definition of Workflow" },
 
   { id: "k26", cat: "k_practices", q: "According to the guide, which two elements should the visualization of the Workflow include?",
@@ -183,7 +183,7 @@ window.SP_BANKS.psk = [
         "The name of the Developer responsible for each workflow state",
         "An estimate in hours for each work item",
         "One column for each Scrum event"], a: [0, 1],
-    fr: "La visualisation comprend les points de début et de fin, la définition des éléments de travail, les états du workflow, des règles explicites de passage d'un état à l'autre et les règles de limitation du WIP.",
+    fr: "La visualisation comprend les points de début et de fin, la définition des éléments de travail, les états du workflow, des règles explicites sur la façon dont le travail progresse dans chaque état, conditions de passage à l'état suivant comprises, et les règles de limitation du WIP.",
     quote: "Defined points at which the Scrum Team considers work to have started and to have finished. […] Policies for limiting Work in Progress (WIP).", ref: "Visualization of the Workflow" },
 
   { id: "k27", cat: "k_practices", q: "How many active states must a Scrum Team's workflow contain?",
@@ -233,8 +233,8 @@ window.SP_BANKS.psk = [
     fr: "En flux tiré, c'est la capacité disponible qui déclenche le démarrage d'un élément. En flux poussé, le travail démarre dès qu'il est demandé, que l'équipe ait ou non la capacité de le traiter.",
     quote: "It is called a pull system because the team starts work (i.e. pulls) on an item only when it is clear that it has the capacity to do so.", ref: "Limiting Work in Progress (WIP)" },
 
-  { id: "k34", cat: "k_practices", interp: true, q: "A workflow state has a WIP limit of three and contains three items. A Developer has just finished their part of one item, which now waits for a colleague. What should this Developer do?",
-    o: ["Help to finish an item already in progress, and start new work only when WIP drops below the limit",
+  { id: "k34", cat: "k_practices", interp: true, q: "A workflow state has a WIP limit of three and contains three items. A Developer has just finished their part of one item, which now waits for a colleague and still counts towards the limit. What should this Developer do?",
+    o: ["Help to finish an item already in progress, and pull a new item into this state only when its WIP drops below three",
         "Pull a new item into the state straight away, because idle time is waste",
         "Raise the limit to four for the day, then set it back to three tomorrow",
         "Ask the Product Owner which item should be started next"], a: [0],
@@ -249,7 +249,7 @@ window.SP_BANKS.psk = [
     fr: "Avec moins d'éléments ouverts à la fois, l'équipe se concentre, s'engage sur ce qui est commencé, collabore pour le terminer et décide elle-même quand tirer du travail.",
     quote: "Limiting WIP helps flow and improves the Scrum Team's self-management, focus, commitment, and collaboration.", ref: "Limiting Work in Progress (WIP)" },
 
-  { id: "k36", cat: "k_practices", q: "Which of these is an example of a 'how-we-work' policy that a Scrum Team might adapt in its Definition of Workflow?",
+  { id: "k36", cat: "k_practices", q: "Which of these changes does the guide give as an example of adapting a 'how-we-work' policy in the Definition of Workflow?",
     o: ["Adjusting the WIP limits, the SLE or the batch size",
         "Changing the Product Goal to match the team's Throughput",
         "Lengthening the Daily Scrum to review the whole board",
@@ -269,7 +269,7 @@ window.SP_BANKS.psk = [
         "Moving Developers between items every day so that everyone stays equally busy",
         "Starting every selected item on the first day of the Sprint",
         "Asking the Product Owner to approve each change of state"], a: [0, 1],
-    fr: "Gérer activement, c'est équilibrer les entrées et les sorties, ne pas laisser vieillir les éléments, et réagir vite à ce qui est bloqué, en attente ou plus lent que prévu.",
+    fr: "Gérer activement, c'est équilibrer les entrées et les sorties, ne pas laisser les éléments vieillir inutilement, et réagir vite à ce qui est bloqué, en attente ou plus lent que prévu.",
     quote: "Making sure that work items are only pulled into the Workflow at about the same rate that they leave the Workflow. Ensuring work items aren't left to age unnecessarily.", ref: "Active Management of Work Items in Progress" },
 
   { id: "k39", cat: "k_sle", q: "A work item has been blocked for three days, waiting for an answer from another team. What does active management of work in progress call for?",
@@ -316,7 +316,7 @@ window.SP_BANKS.psk = [
         "Raise the SLE to ten days so that the item stays within the expectation",
         "Record the item as a missed commitment and report it to the stakeholders"], a: [0],
     fr: "Le SLE sert à repérer les problèmes de flux pendant qu'ils se produisent. Un élément sur le point de dépasser le SLE est justement un sujet du Daily Scrum. Modifier le SLE pour masquer le cas irait contre la transparence.",
-    quote: "The Scrum Team uses its SLE to find active flow issues and to inspect and adapt in cases of falling below those expectations.", ref: "Service Level Expectation (SLE)" },
+    quote: "The Scrum Team uses its SLE to find active flow issues and to inspect and adapt in cases of falling below those expectations. […] What work items have violated or are about to violate their SLE and what can the Scrum Team do to get that work completed?", ref: "Service Level Expectation (SLE) / Daily Scrum" },
 
   { id: "k45", cat: "k_sle", tf: true, q: "An SLE of '85% of work items finished in eight days or less' guarantees that any given work item will be finished within eight days.",
     o: ["True", "False"], a: [1],
@@ -324,11 +324,11 @@ window.SP_BANKS.psk = [
     quote: "A service level expectation (SLE) forecasts how long it should take a given item to flow from start to finish within the Scrum Team’s Workflow.", ref: "Service Level Expectation (SLE)" },
 
   { id: "k46", cat: "k_sle", interp: true, q: "On a Scrum Team's Cycle Time scatterplot, the 85th percentile line sits at nine days. What does this mean?",
-    o: ["85% of the finished items took nine days or less",
+    o: ["About 85% of the finished items took nine days or less",
         "85% of the items will take exactly nine days",
         "The items take nine days on average",
         "15% of the items were never finished"], a: [0],
-    fr: "Un percentile se lit ainsi : 85 % des éléments terminés l'ont été en neuf jours ou moins. C'est ce genre de lecture qui permet de fixer un SLE. Le guide ne décrit pas ce graphique : la question s'appuie sur la pratique courante.",
+    fr: "Un percentile se lit ainsi : environ 85 % des éléments terminés l'ont été en neuf jours ou moins. La proportion exacte dépend de la méthode de calcul et peut être un peu supérieure. C'est ce genre de lecture qui permet de fixer un SLE. Le guide ne décrit pas ce graphique : la question s'appuie sur la pratique courante.",
     quote: "The SLE should be based on the Scrum Team's historical Cycle Time, and once calculated, the Scrum Team should make it transparent.", ref: "Service Level Expectation (SLE)" },
 
   { id: "k47", cat: "k_sle", tf: true, q: "Once a Scrum Team has calculated its SLE, it should make it transparent.",
@@ -373,7 +373,7 @@ window.SP_BANKS.psk = [
 
   { id: "k53", cat: "k_events", tf: true, q: "In a flow-based Daily Scrum, the goal of the event is different from the one given in the Scrum Guide.",
     o: ["True", "False"], a: [1],
-    fr: "Le but reste celui du Scrum Guide : inspecter la progression vers le Sprint Goal et adapter le Sprint Backlog. Seul l'angle change, centré sur le flux.",
+    fr: "Le but reste celui du Scrum Guide : inspecter la progression vers le Sprint Goal et adapter le Sprint Backlog si nécessaire. Seul l'angle change, centré sur le flux.",
     quote: "While the goal of the Daily Scrum remains the same as outlined in The Scrum Guide, the meeting itself takes place around the Kanban board and focuses on where flow is lacking and on what actions the Developers can take to get it back.", ref: "Daily Scrum" },
 
   { id: "k54", cat: "k_events", q: "Which two questions are worth considering during a flow-based Daily Scrum?",
@@ -385,7 +385,7 @@ window.SP_BANKS.psk = [
     fr: "Le guide propose de regarder ce qui est bloqué, ce qui avance moins vite que prévu, l'âge des éléments en cours, les SLE menacés et le respect des limites de WIP. Aucune question ne porte sur la performance individuelle.",
     quote: "What work items are blocked and what can be done to get them unblocked? […] Have we broken our WIP limit? And what can we do to ensure we can complete the work in progress?", ref: "Daily Scrum" },
 
-  { id: "k55", cat: "k_events", q: "At the Sprint Review, which flow metric can provide additional information when the Product Owner discusses likely delivery dates?",
+  { id: "k55", cat: "k_events", q: "In its Sprint Review section, which flow metric does the guide name as a source of additional information when the Product Owner discusses likely delivery dates?",
     o: ["Throughput", "Work in Progress", "Work Item Age", "The WIP limit"], a: [0],
     fr: "Le débit observé, en éléments terminés par unité de temps, éclaire la discussion sur les dates de livraison probables et sur la progression vers le Product Goal.",
     quote: "Reviewing Throughput can provide additional information when the Product Owner discusses likely delivery dates.", ref: "Sprint Review" },
@@ -400,7 +400,7 @@ window.SP_BANKS.psk = [
 
   { id: "k57", cat: "k_events", q: "Which chart does the guide mention as valuable for visualizing a Scrum Team's WIP, approximate average Cycle Time and average Throughput?",
     o: ["A cumulative flow diagram", "A burndown chart", "A Gantt chart", "A velocity chart"], a: [0],
-    fr: "Le diagramme de flux cumulé montre, Sprint après Sprint, le travail en cours, et donne une idée du Cycle Time moyen et du Throughput moyen.",
+    fr: "Le diagramme de flux cumulé montre, au fil du temps, le travail en cours, et donne une idée du Cycle Time moyen et du Throughput moyen.",
     quote: "Using a cumulative flow diagram to visualize a Scrum Team’s WIP, approximate average Cycle Time and average Throughput can be valuable.", ref: "Sprint Retrospective" },
 
   { id: "k58", cat: "k_events", q: "When may a Scrum Team change its Definition of Workflow?",
@@ -413,7 +413,7 @@ window.SP_BANKS.psk = [
 
   { id: "k59", cat: "k_events", tf: true, q: "Kanban in a Scrum context requires an additional event dedicated to the review of flow metrics.",
     o: ["True", "False"], a: [1],
-    fr: "Aucun événement ne s'ajoute à ceux du Scrum Guide. Ce sont les événements existants qui gagnent un regard centré sur le flux.",
+    fr: "Kanban n'impose aucun événement supplémentaire. L'équipe peut examiner ses mesures de flux pendant les événements Scrum existants.",
     quote: "Kanban in a Scrum context does not require any additional events to those outlined in The Scrum Guide.", ref: "Flow-Based Events" },
 
   { id: "k60", cat: "k_events", q: "According to the guide, what does Kanban allow a Scrum Team to identify, in order to deliver value faster and more continuously?",
