@@ -1,13 +1,14 @@
 # QCM Scrum
 
-Application de QCM en français pour préparer les certifications Scrum.org PSPO I, PSM I et PSM II : mode apprentissage avec explications, examen blanc chronométré et traduction française facultative des questions.
+Application de QCM en français pour préparer les certifications Scrum.org PSPO I, PSM I, PSM II et PSK I : mode apprentissage avec explications, examen blanc chronométré et traduction française facultative des questions.
 
 Elle fonctionne dans le navigateur, sans compte ni serveur. La progression est enregistrée dans le navigateur ; l'export et l'import permettent de la sauvegarder ou de la transférer.
 
 ## Contenu et sources
 
 - Les questions sont originales. Elles ne viennent pas des examens de Scrum.org.
-- Les citations viennent du Scrum Guide 2020, de Ken Schwaber et Jeff Sutherland, sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Le texte complet est sur [scrumguides.org](https://scrumguides.org/).
+- Pour le PSPO I, le PSM I et le PSM II, les citations viennent du Scrum Guide 2020, de Ken Schwaber et Jeff Sutherland, sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Le texte complet est sur [scrumguides.org](https://scrumguides.org/).
+- Pour le PSK I, les citations viennent du [Kanban Guide for Scrum Teams](https://www.scrum.org/resources/kanban-guide-scrum-teams), © 2021 Scrum.org, Daniel Vacanti et Yuval Yeret, sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Ce projet n'est pas affilié à Scrum.org.
 
 ## Mettre à jour le site

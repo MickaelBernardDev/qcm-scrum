@@ -12,9 +12,16 @@
     {
       id: 'psm2', code: 'PSM II', name: 'Professional Scrum Master II', sets: ['sm2'], exam: { n: 30, min: 90, pass: 85, sizes: [10, 20, 30] },
       note: 'Ce sont des mises en situation : la réponse applique le Scrum Guide à un cas concret, elle ne le cite pas mot pour mot.'
+    },
+    {
+      id: 'psk1', code: 'PSK I', name: 'Professional Scrum with Kanban I', sets: ['psk'], exam: { n: 45, min: 60, pass: 85, sizes: [15, 30, 45] },
+      note: 'Cette banque porte sur le Kanban Guide for Scrum Teams. Il complète le Scrum Guide, qui continue de s\'appliquer en entier.'
     }
   ];
-  const UPCOMING = ['PSK I', 'PSF', 'PSM-AI Essentials', 'PSPO-AI Essentials'];
+  // Guide cité par chaque jeu de questions, quand ce n'est pas le Scrum Guide.
+  const SCRUM_GUIDE = 'Scrum Guide 2020';
+  const GUIDES = { psk: 'Kanban Guide for Scrum Teams 2021' };
+  const UPCOMING = ['PSF', 'PSM-AI Essentials', 'PSPO-AI Essentials'];
   const CATS = {
     theory: 'Théorie et valeurs',
     team: 'Scrum Team',
@@ -31,7 +38,12 @@
     m_teams: 'Équipes auto-gérées',
     m_done: 'Done, qualité et dette technique',
     m_product: 'Produit et parties prenantes',
-    m_org: 'Organisation et plusieurs équipes'
+    m_org: 'Organisation et plusieurs équipes',
+    k_theory: 'Kanban, flux et empirisme',
+    k_metrics: 'Mesures de flux et Little\'s Law',
+    k_practices: 'Pratiques Kanban et Definition of Workflow',
+    k_sle: 'Gestion active du travail et SLE',
+    k_events: 'Sprint, événements et Increment en flux'
   };
   const MODES = { learn: 'Apprentissage', exam: 'Examen blanc', review: 'Revoir mes erreurs' };
   const LEARN_SIZES = [10, 20, 40, 0]; // 0 = toutes
@@ -47,9 +59,11 @@
   const NB = '\u00a0'; // espace insécable
 
   const QUESTIONS = new Map();
+  const GUIDE_OF = new Map(); // guide cité, par identifiant de question
   for (const bank of BANKS) {
     bank.questions = bank.sets.flatMap(set => (window.SP_BANKS || {})[set] || []);
     for (const q of bank.questions) QUESTIONS.set(q.id, q);
+    for (const set of bank.sets) for (const q of (window.SP_BANKS || {})[set] || []) GUIDE_OF.set(q.id, GUIDES[set] || SCRUM_GUIDE);
   }
 
   const FRENCH = window.SP_FR || {};
@@ -685,7 +699,7 @@
       el('header', { class: 'masthead' },
         el('div', { class: 'brand' }, el('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'QCM Scrum'),
         heading('Entraîne-toi pour tes certifications Scrum.org'),
-        el('p', { class: 'lead' }, 'Les questions sont en anglais, comme à l\'examen. Chaque réponse est expliquée en français, avec le passage du Scrum Guide 2020 qui la justifie.')
+        el('p', { class: 'lead' }, 'Les questions sont en anglais, comme à l\'examen. Chaque réponse est expliquée en français, avec le passage du guide officiel qui la justifie' + NB + ': le Scrum Guide 2020, ou le Kanban Guide for Scrum Teams pour le PSK I.')
       ),
       saved && resumeBanner(saved),
       el('div', { class: 'banks' }, BANKS.map(bankCard)),
@@ -701,6 +715,8 @@
           button('Importer une progression', 'import', askImport)),
         el('p', null, 'Les citations proviennent du ', el('a', { href: 'https://scrumguides.org', key: 'guide' }, 'Scrum Guide 2020'),
           ' de Ken Schwaber et Jeff Sutherland, sous licence CC BY-SA 4.0.'),
+        el('p', null, 'Pour le PSK I, elles proviennent du ', el('a', { href: 'https://www.scrum.org/resources/kanban-guide-scrum-teams', key: 'kanban-guide' }, 'Kanban Guide for Scrum Teams'),
+          ', © 2021 Scrum.org, Daniel Vacanti et Yuval Yeret, sous licence CC BY-SA 4.0.'),
         el('p', null, 'Cette application n\'est pas affiliée à Scrum.org.'),
         button('Remettre ma progression à zéro', 'reset', askReset, 'quiet')
       )
@@ -923,7 +939,7 @@
         : el('p', { class: 'source' }, el('cite', null, sourceLabel(q, outside))));
   }
 
-  const sourceLabel = (q, outside) => (outside ? q.ref : 'Scrum Guide 2020 · ' + q.ref);
+  const sourceLabel = (q, outside) => (outside ? q.ref : GUIDE_OF.get(q.id) + ' · ' + q.ref);
 
   // Action principale du moment : elle sert au bouton et à la touche Entrée.
   function mainAction() {
