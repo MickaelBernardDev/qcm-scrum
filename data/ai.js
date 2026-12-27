@@ -82,7 +82,7 @@ window.SP_BANKS.ai = [
         "It answers one question at a time and takes no action between two prompts",
         "It can generate images and video in addition to the text it produces",
         "It can perform any intellectual task that a human being is able to perform"], a: [0],
-    fr: "Une IA agentique décide, planifie et exécute des tâches pour atteindre un objectif, avec peu d'intervention humaine. Générer plusieurs types de contenus est la multimodalité ; réaliser toute tâche humaine serait une AGI.",
+    fr: "Une IA agentique décide, planifie et exécute des tâches pour atteindre un objectif, avec peu d'intervention humaine. Travailler avec plusieurs types de contenus relève de la multimodalité ; réaliser toute tâche humaine serait une AGI.",
     ref: "20 AI Keywords Agile Professionals Must Know" },
 
   { id: "a12", cat: "ai_theory", src: "scrumorg", q: "What does it mean for a model to be multimodal?",
