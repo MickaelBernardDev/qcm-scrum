@@ -114,7 +114,7 @@ Object.assign(window.SP_FR, {
         "Le respect de la vie privée et la gouvernance des données"] },
   a25: { q: "Que signifie « human-in-the-loop » ?",
     o: ["Une personne relit le résultat d'un système d'IA à des moments définis et peut le corriger ou l'écarter",
-        "Une personne écrit chaque prompt à la main au lieu de s'appuyer sur des modèles partagés au sein de l'équipe",
+        "Une personne écrit chaque prompt à la main au lieu de s'appuyer sur des modèles de prompts partagés au sein de l'équipe",
         "Une personne est remplacée par l'IA pour chacune des étapes répétitives d'un processus",
         "Une personne réentraîne le modèle chaque fois qu'il a donné une mauvaise réponse"] },
   a26: { q: "Qu'est-ce qu'un deepfake ?",
