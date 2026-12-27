@@ -357,7 +357,7 @@ window.SP_BANKS.psf = [
         "The group moves on to the next topic, since a clear majority supports the proposal",
         "That person is asked to vote again in line with the majority",
         "The whole discussion starts again from the beginning"], a: [0],
-    fr: "Le fist of five mesure le degré d'accord, de zéro à cinq doigts. Un vote bas n'est pas un obstacle à écarter : c'est une information. Écouter la réserve peut améliorer la proposition, et c'est ce qui distingue un consensus d'un vote majoritaire.",
+    fr: "Le fist of five mesure le degré d'accord, de zéro à cinq doigts. Un vote bas n'est pas un obstacle à écarter : c'est une information. Écouter la réserve peut améliorer la proposition, et c'est ce qui distingue un consensus d'un vote majoritaire. La façon d'exploiter un vote bas relève de la pratique courante.",
     ref: "Facilitation Techniques for the Sprint Retrospective" },
 
   { id: "f46", cat: "f_techniques", interp: true, src: "scrumorg", q: "During a session, a participant raises a topic that is important but unrelated to the session's objective. What is the most appropriate way to handle it?",
@@ -365,7 +365,7 @@ window.SP_BANKS.psf = [
         "Let the discussion follow the new topic, since it is important",
         "Tell the participant that the topic is not relevant to the group",
         "End the session and plan a new, longer one with an agenda that covers both topics"], a: [0],
-    fr: "Le « parking lot » garde une trace visible du sujet et de l'engagement d'y revenir : la personne est entendue et la session reste sur son objectif. C'est une pratique courante de facilitation.",
+    fr: "Le « parking lot » garde une trace visible du sujet et de l'engagement d'y revenir : la personne est entendue et la session reste sur son objectif, ce qui sert le principe purposeful. C'est une pratique courante de facilitation, que la ressource indiquée ne décrit pas.",
     ref: "Facilitation Principles" },
 
   { id: "f47", cat: "f_techniques", src: "scrumorg", q: "A Scrum Team wants a team agreement to make its collaboration safer. Who should create it?",
@@ -421,6 +421,6 @@ window.SP_BANKS.psf = [
         "The facilitator prepares the topics and sends them a week before the session",
         "The most senior participant chooses the topics at the start of the session",
         "The topics are taken from the Product Backlog, in the order set by the Product Owner"], a: [0],
-    fr: "Dans un Lean Coffee, l'ordre du jour vient des participants : ils proposent des sujets, votent, puis les traitent un par un sur de courtes durées, en décidant à chaque fois de continuer ou de passer au suivant. C'est une pratique courante, que les ressources de Scrum.org ne détaillent pas.",
+    fr: "Dans un Lean Coffee, l'ordre du jour vient des participants : ils proposent des sujets, votent, puis les traitent un par un sur de courtes durées, en décidant à chaque fois de continuer ou de passer au suivant. C'est une pratique courante de facilitation : la ressource indiquée présente d'autres techniques pour les événements Scrum, pas celle-ci.",
     ref: "Facilitation Techniques for Scrum Events" }
 ];
