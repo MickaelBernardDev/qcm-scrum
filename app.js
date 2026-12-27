@@ -20,14 +20,23 @@
     {
       id: 'psfs', code: 'PSF Skills', name: 'Professional Scrum Facilitation Skills', sets: ['psf'], exam: { n: 20, min: 30, pass: 85, sizes: [10, 20] },
       note: 'Cette banque porte sur les principes de facilitation, la posture du facilitateur et les techniques appliquées aux événements Scrum. Elle s\'appuie sur le Scrum Guide et sur les ressources de facilitation de Scrum.org, reformulées sans citation.'
+    },
+    {
+      id: 'psmai', code: 'PSM-AI', name: 'Professional Scrum Master - AI Essentials', sets: ['ai', 'aism'], exam: { n: 40, min: 60, pass: 85, sizes: [20, 40] },
+      note: 'Cette banque porte sur les notions d\'IA, la sécurité et l\'éthique, l\'IA dans le travail du Scrum Master et le prompting. Les questions s\'appuient sur les ressources publiques de Scrum.org, sur les documents que Scrum.org recommande et, pour quelques-unes, sur des notions générales d\'IA. Elles ont été écrites sans accès au support de cours officiel.'
+    },
+    {
+      id: 'pspoai', code: 'PSPO-AI', name: 'Professional Scrum Product Owner - AI Essentials', sets: ['ai', 'aipo'], exam: { n: 40, min: 60, pass: 85, sizes: [20, 40] },
+      note: 'Cette banque porte sur les notions d\'IA, la sécurité et l\'éthique, et l\'IA dans le travail du Product Owner' + '\u00a0' + ': postures, découverte produit et Product Backlog. Les questions s\'appuient sur les ressources publiques de Scrum.org, sur les documents que Scrum.org recommande et, pour quelques-unes, sur des notions générales d\'IA. Elles ont été écrites sans accès au support de cours officiel.'
     }
   ];
   // Sources, par jeu de questions : guide cité quand ce n'est pas le Scrum Guide, et repère des réponses "interp".
-  // Une question avec src: 'scrumorg' s'appuie sur une ressource de Scrum.org, sans citation.
+  // Une question avec src s'appuie sur une ressource ou une notion, sans citation : SOURCES donne le libellé affiché.
   const SCRUM_GUIDE = 'Scrum Guide 2020';
   const GUIDES = { psk: 'Kanban Guide for Scrum Teams 2021' };
-  const DEDUCED = { psf: 'Réponse fondée sur la pratique courante' };
-  const UPCOMING = ['PSM-AI Essentials', 'PSPO-AI Essentials'];
+  const SOURCES = { scrumorg: 'Ressource Scrum.org', prep: 'Ressource recommandée par Scrum.org', gen: 'Notion générale d\'IA' };
+  const PRACTICE = 'Réponse fondée sur la pratique courante';
+  const DEDUCED = { psf: PRACTICE, ai: PRACTICE, aism: PRACTICE, aipo: PRACTICE };
   const CATS = {
     theory: 'Théorie et valeurs',
     team: 'Scrum Team',
@@ -53,7 +62,13 @@
     f_principles: 'Principes et valeurs de facilitation',
     f_stance: 'Posture et compétences du facilitateur',
     f_events: 'Faciliter les événements Scrum',
-    f_techniques: 'Techniques de facilitation'
+    f_techniques: 'Techniques de facilitation',
+    ai_theory: 'Notions d\'IA',
+    ai_ethics: 'Sécurité et éthique de l\'IA',
+    sa_role: 'L\'IA au service du Scrum Master',
+    sa_prompt: 'Prompting efficace',
+    pa_stances: 'IA et postures du Product Owner',
+    pa_product: 'IA, découverte produit et Product Backlog'
   };
   const MODES = { learn: 'Apprentissage', exam: 'Examen blanc', review: 'Revoir mes erreurs' };
   const LEARN_SIZES = [10, 20, 40, 0]; // 0 = toutes
@@ -709,14 +724,10 @@
       el('header', { class: 'masthead' },
         el('div', { class: 'brand' }, el('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'QCM Scrum'),
         heading('Entraîne-toi pour tes certifications Scrum.org'),
-        el('p', { class: 'lead' }, 'Les questions sont en anglais, comme à l\'examen. Chaque réponse est expliquée en français et indique sa source' + NB + ': un passage du Scrum Guide 2020 ou du Kanban Guide for Scrum Teams, ou une ressource de Scrum.org.')
+        el('p', { class: 'lead' }, 'Les questions sont en anglais, comme à l\'examen. Chaque réponse est expliquée en français et indique sa source' + NB + ': un passage du Scrum Guide 2020 ou du Kanban Guide for Scrum Teams, une ressource de Scrum.org ou recommandée par Scrum.org, ou une notion générale d\'IA.')
       ),
       saved && resumeBanner(saved),
       el('div', { class: 'banks' }, BANKS.map(bankCard)),
-      el('section', { class: 'upcoming' },
-        el('h2', null, 'Banques à venir'),
-        el('ul', { class: 'chips' }, UPCOMING.map(name => el('li', { class: 'chip' }, name)))
-      ),
       el('footer', { class: 'foot' },
         el('p', null, saveNotice()),
         el('p', null, 'L\'export crée un petit fichier à garder hors de Claude, ou à importer dans un autre navigateur ou sur un autre appareil.'),
@@ -729,6 +740,8 @@
           ', © 2021 Scrum.org, Daniel Vacanti et Yuval Yeret, sous licence CC BY-SA 4.0.'),
         el('p', null, 'Le PSF Skills renvoie aussi à la série ', el('a', { href: 'https://www.scrum.org/learning-series/facilitation', key: 'facilitation' }, 'Facilitation de Scrum.org'),
           ', sans la citer.'),
+        el('p', null, 'Le PSM-AI et le PSPO-AI renvoient à la série ', el('a', { href: 'https://www.scrum.org/learning-series/scrum-and-artificial-intelligence', key: 'ai-series' }, 'Scrum and Artificial Intelligence de Scrum.org'),
+          ' et aux documents que Scrum.org recommande pour la préparation, sans les citer.'),
         el('p', null, 'Cette application n\'est pas affiliée à Scrum.org.'),
         button('Remettre ma progression à zéro', 'reset', askReset, 'quiet')
       )
@@ -953,7 +966,7 @@
 
   function sourceLabel(q, outside) {
     if (outside) return q.ref;
-    return (q.src === 'scrumorg' ? 'Ressource Scrum.org' : GUIDES[SET_OF.get(q.id)] || SCRUM_GUIDE) + ' · ' + q.ref;
+    return (SOURCES[q.src] || GUIDES[SET_OF.get(q.id)] || SCRUM_GUIDE) + ' · ' + q.ref;
   }
 
   // Action principale du moment : elle sert au bouton et à la touche Entrée.
