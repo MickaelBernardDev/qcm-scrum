@@ -16,12 +16,18 @@
     {
       id: 'psk1', code: 'PSK I', name: 'Professional Scrum with Kanban I', sets: ['psk'], exam: { n: 45, min: 60, pass: 85, sizes: [15, 30, 45] },
       note: 'Cette banque porte sur le Kanban Guide for Scrum Teams. Il complète le Scrum Guide, qui continue de s\'appliquer en entier.'
+    },
+    {
+      id: 'psfs', code: 'PSF Skills', name: 'Professional Scrum Facilitation Skills', sets: ['psf'], exam: { n: 20, min: 30, pass: 85, sizes: [10, 20] },
+      note: 'Cette banque porte sur les principes de facilitation, la posture du facilitateur et les techniques appliquées aux événements Scrum. Elle s\'appuie sur le Scrum Guide et sur les ressources de facilitation de Scrum.org, reformulées sans citation.'
     }
   ];
-  // Guide cité par chaque jeu de questions, quand ce n'est pas le Scrum Guide.
+  // Sources, par jeu de questions : guide cité quand ce n'est pas le Scrum Guide, et repère des réponses "interp".
+  // Une question avec src: 'scrumorg' s'appuie sur une ressource de Scrum.org, sans citation.
   const SCRUM_GUIDE = 'Scrum Guide 2020';
   const GUIDES = { psk: 'Kanban Guide for Scrum Teams 2021' };
-  const UPCOMING = ['PSF', 'PSM-AI Essentials', 'PSPO-AI Essentials'];
+  const DEDUCED = { psf: 'Réponse fondée sur la pratique courante' };
+  const UPCOMING = ['PSM-AI Essentials', 'PSPO-AI Essentials'];
   const CATS = {
     theory: 'Théorie et valeurs',
     team: 'Scrum Team',
@@ -43,7 +49,11 @@
     k_metrics: 'Mesures de flux et Little\'s Law',
     k_practices: 'Pratiques Kanban et Definition of Workflow',
     k_sle: 'Gestion active du travail et SLE',
-    k_events: 'Sprint, événements et Increment en flux'
+    k_events: 'Sprint, événements et Increment en flux',
+    f_principles: 'Principes et valeurs de facilitation',
+    f_stance: 'Posture et compétences du facilitateur',
+    f_events: 'Faciliter les événements Scrum',
+    f_techniques: 'Techniques de facilitation'
   };
   const MODES = { learn: 'Apprentissage', exam: 'Examen blanc', review: 'Revoir mes erreurs' };
   const LEARN_SIZES = [10, 20, 40, 0]; // 0 = toutes
@@ -59,11 +69,11 @@
   const NB = '\u00a0'; // espace insécable
 
   const QUESTIONS = new Map();
-  const GUIDE_OF = new Map(); // guide cité, par identifiant de question
+  const SET_OF = new Map(); // jeu de questions, par identifiant de question
   for (const bank of BANKS) {
     bank.questions = bank.sets.flatMap(set => (window.SP_BANKS || {})[set] || []);
     for (const q of bank.questions) QUESTIONS.set(q.id, q);
-    for (const set of bank.sets) for (const q of (window.SP_BANKS || {})[set] || []) GUIDE_OF.set(q.id, GUIDES[set] || SCRUM_GUIDE);
+    for (const set of bank.sets) for (const q of (window.SP_BANKS || {})[set] || []) SET_OF.set(q.id, set);
   }
 
   const FRENCH = window.SP_FR || {};
@@ -699,7 +709,7 @@
       el('header', { class: 'masthead' },
         el('div', { class: 'brand' }, el('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'QCM Scrum'),
         heading('Entraîne-toi pour tes certifications Scrum.org'),
-        el('p', { class: 'lead' }, 'Les questions sont en anglais, comme à l\'examen. Chaque réponse est expliquée en français, avec le passage du guide officiel qui la justifie' + NB + ': le Scrum Guide 2020, ou le Kanban Guide for Scrum Teams pour le PSK I.')
+        el('p', { class: 'lead' }, 'Les questions sont en anglais, comme à l\'examen. Chaque réponse est expliquée en français et indique sa source' + NB + ': un passage du Scrum Guide 2020 ou du Kanban Guide for Scrum Teams, ou une ressource de Scrum.org.')
       ),
       saved && resumeBanner(saved),
       el('div', { class: 'banks' }, BANKS.map(bankCard)),
@@ -717,6 +727,8 @@
           ' de Ken Schwaber et Jeff Sutherland, sous licence CC BY-SA 4.0.'),
         el('p', null, 'Pour le PSK I, elles proviennent du ', el('a', { href: 'https://www.scrum.org/resources/kanban-guide-scrum-teams', key: 'kanban-guide' }, 'Kanban Guide for Scrum Teams'),
           ', © 2021 Scrum.org, Daniel Vacanti et Yuval Yeret, sous licence CC BY-SA 4.0.'),
+        el('p', null, 'Le PSF Skills renvoie aussi à la série ', el('a', { href: 'https://www.scrum.org/learning-series/facilitation', key: 'facilitation' }, 'Facilitation de Scrum.org'),
+          ', sans la citer.'),
         el('p', null, 'Cette application n\'est pas affiliée à Scrum.org.'),
         button('Remettre ma progression à zéro', 'reset', askReset, 'quiet')
       )
@@ -932,14 +944,17 @@
   function explanation(q) {
     const outside = /Evidence-Based/.test(q.ref); // source autre que le Scrum Guide
     return el('div', { class: 'explain' },
-      q.interp && el('span', { class: 'interp' }, outside ? 'Source hors Scrum Guide' : 'Réponse déduite du guide'),
+      q.interp && el('span', { class: 'interp' }, outside ? 'Source hors Scrum Guide' : DEDUCED[SET_OF.get(q.id)] || 'Réponse déduite du guide'),
       el('p', null, q.fr),
       q.quote
         ? el('blockquote', null, el('span', { lang: 'en' }, q.quote), el('cite', null, sourceLabel(q, outside)))
         : el('p', { class: 'source' }, el('cite', null, sourceLabel(q, outside))));
   }
 
-  const sourceLabel = (q, outside) => (outside ? q.ref : GUIDE_OF.get(q.id) + ' · ' + q.ref);
+  function sourceLabel(q, outside) {
+    if (outside) return q.ref;
+    return (q.src === 'scrumorg' ? 'Ressource Scrum.org' : GUIDES[SET_OF.get(q.id)] || SCRUM_GUIDE) + ' · ' + q.ref;
+  }
 
   // Action principale du moment : elle sert au bouton et à la touche Entrée.
   function mainAction() {

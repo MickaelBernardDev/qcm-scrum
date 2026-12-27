@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QCM certifications Scrum</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Application de QCM pour préparer les certifications Scrum.org PSPO I, PSM I, PSM II et PSK I. On y répond à des questions originales en anglais, en mode apprentissage avec explication en français et citation du Scrum Guide 2020 ou du Kanban Guide for Scrum Teams, ou en examen blanc chronométré avec seuil à 85 %. Une traduction française facultative s'affiche sous les questions des quatre banques. La page ressemble à une feuille de réponses d'examen, avec des cases à cocher au stylo bleu. Autres noms : quiz Scrum, examen blanc Scrum, entraînement Product Owner, Scrum Master et Scrum avec Kanban.">
+<meta name="claude:search" content="Application de QCM pour préparer les certifications Scrum.org PSPO I, PSM I, PSM II, PSK I et PSF Skills. On y répond à des questions originales en anglais, en mode apprentissage avec explication en français et source indiquée (Scrum Guide 2020, Kanban Guide for Scrum Teams ou ressource de Scrum.org), ou en examen blanc chronométré avec seuil à 85 %. Une traduction française facultative s'affiche sous les questions des cinq banques. La page ressemble à une feuille de réponses d'examen, avec des cases à cocher au stylo bleu. Autres noms : quiz Scrum, examen blanc Scrum, entraînement Product Owner, Scrum Master, Scrum avec Kanban et facilitation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -125,6 +125,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 .resume .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .banks { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(300px, 34%), 1fr)); gap: 20px; }
+.bank:last-child:nth-child(odd) { grid-column: 1 / -1; } /* nombre impair : la dernière carte occupe toute la ligne */
 .bank { display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; }
 .bank-head { display: flex; flex-direction: column; gap: 2px; }
 .bank-code { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
@@ -340,11 +341,13 @@ dialog .dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20p
 <script src="data/sm.js"></script>
 <script src="data/sm2.js"></script>
 <script src="data/psk.js"></script>
+<script src="data/psf.js"></script>
 <script src="data/fr-core.js"></script>
 <script src="data/fr-po.js"></script>
 <script src="data/fr-sm.js"></script>
 <script src="data/fr-sm2.js"></script>
 <script src="data/fr-psk.js"></script>
+<script src="data/fr-psf.js"></script>
 <script src="app.js"></script>
 <!-- Polices en dernier : sans réseau, la page s'affiche tout de suite avec les polices du système. -->
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
