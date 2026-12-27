@@ -23,11 +23,11 @@
     },
     {
       id: 'psmai', code: 'PSM-AI', name: 'Professional Scrum Master - AI Essentials', sets: ['ai', 'aism'], exam: { n: 40, min: 60, pass: 85, sizes: [20, 40] },
-      note: 'Cette banque porte sur les notions d\'IA, la sécurité et l\'éthique, l\'IA dans le travail du Scrum Master et le prompting. Les questions s\'appuient sur les ressources publiques de Scrum.org, sur les documents que Scrum.org recommande et, pour quelques-unes, sur des notions générales d\'IA. Elles ont été écrites sans accès au support de cours officiel.'
+      note: 'Cette banque porte sur les notions d\'IA, la sécurité et l\'éthique, l\'IA dans le travail du Scrum Master et le prompting. Les questions s\'appuient sur les ressources publiques de Scrum.org, sur les documents que Scrum.org recommande et, pour une partie, sur des notions générales d\'IA. Elles ont été écrites sans accès au support de cours officiel.'
     },
     {
       id: 'pspoai', code: 'PSPO-AI', name: 'Professional Scrum Product Owner - AI Essentials', sets: ['ai', 'aipo'], exam: { n: 40, min: 60, pass: 85, sizes: [20, 40] },
-      note: 'Cette banque porte sur les notions d\'IA, la sécurité et l\'éthique, et l\'IA dans le travail du Product Owner' + '\u00a0' + ': postures, découverte produit et Product Backlog. Les questions s\'appuient sur les ressources publiques de Scrum.org, sur les documents que Scrum.org recommande et, pour quelques-unes, sur des notions générales d\'IA. Elles ont été écrites sans accès au support de cours officiel.'
+      note: 'Cette banque porte sur les notions d\'IA, la sécurité et l\'éthique, et l\'IA dans le travail du Product Owner' + '\u00a0' + ': postures, découverte produit et Product Backlog. Les questions s\'appuient sur les ressources publiques de Scrum.org, sur les documents que Scrum.org recommande et, pour une partie, sur des notions générales d\'IA. Elles ont été écrites sans accès au support de cours officiel.'
     }
   ];
   // Sources, par jeu de questions : guide cité quand ce n'est pas le Scrum Guide, et repère des réponses "interp".
@@ -101,6 +101,10 @@
   const bankOf = id => BANKS.find(b => b.id === id);
   const copy = value => JSON.parse(JSON.stringify(value));
   const plural = (n, one, many) => n + NB + (n > 1 ? many : one);
+
+  // Texte français à afficher : l'espace avant : ; ? ! » et après « devient insécable, pour qu'aucun de ces
+  // signes ne se retrouve seul en début ou en fin de ligne. Seul l'affichage change, jamais les données.
+  const typo = text => (typeof text === 'string' ? text.replace(/ (?=[:;?!»])/g, NB).replace(/« /g, '«' + NB) : text);
 
   // Crée un élément. Les clés "on…" sont des écouteurs, "key" sert à retrouver le focus après un rendu.
   function el(tag, props, ...children) {
@@ -190,7 +194,7 @@
   }
 
   function frenchText(tag, cls, text) {
-    return typeof text === 'string' && text && el(tag, { class: cls, lang: 'fr' }, text);
+    return typeof text === 'string' && text && el(tag, { class: cls, lang: 'fr' }, typo(text));
   }
 
   /* ---------- Progression ---------- */
@@ -669,8 +673,8 @@
   function openDialog(title, content, actions) {
     if (dlg.open) dlg.close();
     dlg.replaceChildren(
-      el('h2', { id: 'dlg-title' }, title),
-      ...(typeof content === 'string' ? [el('p', null, content)] : content),
+      el('h2', { id: 'dlg-title' }, typo(title)),
+      ...(typeof content === 'string' ? [el('p', null, typo(content))] : content),
       el('div', { class: 'dlg-actions' }, actions.map(([label, cls, fn, stay]) =>
         button(label, null, () => { if (!stay) dlg.close(); if (fn) fn(); }, cls)))
     );
@@ -729,7 +733,7 @@
       saved && resumeBanner(saved),
       el('div', { class: 'banks' }, BANKS.map(bankCard)),
       el('footer', { class: 'foot' },
-        el('p', null, saveNotice()),
+        el('p', null, typo(saveNotice())),
         el('p', null, 'L\'export crée un petit fichier à garder hors de Claude, ou à importer dans un autre navigateur ou sur un autre appareil.'),
         el('div', { class: 'row' },
           button('Exporter ma progression', 'export', exportProgress),
@@ -785,7 +789,7 @@
       el('p', { class: 'bank-last' }, last
         ? 'Dernier examen blanc' + NB + ': ' + percent(last.ok, last.n) + ' (' + last.ok + ' / ' + last.n + '), le ' + longDate(last.t) + '.'
         : 'Aucun examen blanc pour l\'instant.'),
-      bank.note && el('p', { class: 'bank-note' }, bank.note),
+      bank.note && el('p', { class: 'bank-note' }, typo(bank.note)),
       el('div', { class: 'bank-actions' },
         button('Apprentissage', 'learn-' + bank.id, () => openSetup(bank.id, 'learn'), 'primary'),
         button('Examen blanc', 'exam-' + bank.id, () => openSetup(bank.id, 'exam')),
@@ -832,7 +836,7 @@
     const change = patch => () => { Object.assign(setup, patch); render(); };
     return [el('main', { class: 'page setup' },
       heading(bank.code + NB + ': ' + MODES[setup.mode].toLowerCase()),
-      bank.note && el('p', { class: 'field-help' }, bank.note),
+      bank.note && el('p', { class: 'field-help' }, typo(bank.note)),
       ...(setup.mode === 'exam' ? examFields(setup, bank, change) : learnFields(setup, bank, change)),
       frenchField(setup, bank),
       el('div', { class: 'row' },
@@ -958,7 +962,7 @@
     const outside = /Evidence-Based/.test(q.ref); // source autre que le Scrum Guide
     return el('div', { class: 'explain' },
       q.interp && el('span', { class: 'interp' }, outside ? 'Source hors Scrum Guide' : DEDUCED[SET_OF.get(q.id)] || 'Réponse déduite du guide'),
-      el('p', null, q.fr),
+      el('p', null, typo(q.fr)),
       q.quote
         ? el('blockquote', null, el('span', { lang: 'en' }, q.quote), el('cite', null, sourceLabel(q, outside)))
         : el('p', { class: 'source' }, el('cite', null, sourceLabel(q, outside))));
