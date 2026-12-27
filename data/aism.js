@@ -62,7 +62,7 @@ window.SP_BANKS.aism = [
         "Only before the event, to prepare it",
         "Only during the event, as a note-taker",
         "Only after the event, to write a summary"], a: [0],
-    fr: "Chaque événement se pense en trois temps : avant, pendant, après. La préparation compte beaucoup, et c'est là que l'IA aide le plus.",
+    fr: "Chaque événement se pense en trois temps : avant, pendant, après. La préparation compte beaucoup, et l'IA peut beaucoup y aider.",
     ref: "AI-Enhanced Scrum Events (Complete Guide)" },
 
   { id: "b09", cat: "sa_role", tf: true, src: "scrumorg", q: "In an AI-enhanced Scrum event, AI provides input, and the Scrum Team still reaches its conclusions through its own collaboration.",
@@ -91,7 +91,7 @@ window.SP_BANKS.aism = [
         "Report the higher velocity as proof that the AI tools are a success",
         "Raise the forecast of the next Sprint in line with the new velocity",
         "Stop measuring anything at all until the team has gained more experience with AI tools"], a: [0],
-    fr: "Avec l'IA, la vélocité ne veut plus dire ce qu'elle voulait dire. Il faut le courage de contester des chiffres trompeurs et regarder la valeur livrée plutôt que l'activité produite, comme y invite l'Evidence-Based Management.",
+    fr: "Une hausse de vélocité ne prouve pas un gain de valeur, surtout quand les défauts et les reprises augmentent. Il faut le courage de contester des chiffres trompeurs et regarder la valeur livrée plutôt que l'activité produite, comme y invite l'Evidence-Based Management.",
     ref: "AI and Scrum's Empirical Foundations" },
 
   { id: "b13", cat: "sa_role", src: "scrumorg", q: "According to Scrum.org, where does the bottleneck move when AI sharply reduces the effort of generating code?",
@@ -146,7 +146,7 @@ window.SP_BANKS.aism = [
         "One that simply asks the model to write a good Sprint Goal for a Scrum Team",
         "One that is as short as possible, so that the model is free to be creative",
         "One that lists every item of the Product Backlog, without any other comment"], a: [0],
-    fr: "Un bon prompt donne le contexte (produit, vision, Product Goal, Sprint concerné) et dit quelle forme doit prendre la réponse. Sans contexte, le modèle ne peut produire qu'une réponse générique.",
+    fr: "Un bon prompt donne le contexte (produit, vision, Product Goal, Sprint concerné) et dit quelle forme doit prendre la réponse. Sans contexte, le modèle risque de proposer un objectif générique ou mal aligné avec le produit.",
     ref: "6 Professional AI Prompts for Scrum Masters" },
 
   { id: "b20", cat: "sa_prompt", src: "gen", q: "A prompt begins with: 'Act as an experienced agile coach who works with remote teams.' What is this technique?",
@@ -156,15 +156,15 @@ window.SP_BANKS.aism = [
 
   { id: "b21", cat: "sa_prompt", src: "gen", q: "A Scrum Master puts three examples of well-written acceptance criteria in a prompt before asking for new ones. What is this technique called?",
     o: ["Few-shot prompting", "Zero-shot prompting", "Chain-of-thought prompting", "Prompt injection"], a: [0],
-    fr: "Le few-shot prompting fournit quelques exemples du résultat attendu : le modèle en imite la forme et le niveau de qualité. Sans aucun exemple, on parle de zero-shot.",
+    fr: "Le few-shot prompting fournit quelques exemples du résultat attendu : ils guident la forme et le niveau de détail attendus. La qualité des nouveaux critères reste à vérifier. Sans aucun exemple, on parle de zero-shot.",
     ref: "Prompting techniques" },
 
-  { id: "b22", cat: "sa_prompt", src: "gen", q: "What is the purpose of asking a model to reason step by step before it gives its answer?",
+  { id: "b22", cat: "sa_prompt", src: "gen", q: "What is the intended benefit of asking a model to reason step by step before it gives its answer?",
     o: ["To improve results on tasks that need several reasoning steps",
         "To make the answer shorter and therefore quicker for the user to read",
         "To prevent the model from drawing on its training data",
         "To guarantee that the answer contains no error at all"], a: [0],
-    fr: "Demander un raisonnement pas à pas (chain-of-thought) améliore souvent les réponses aux problèmes en plusieurs étapes et permet de relire le raisonnement. Cela ne garantit pas l'exactitude.",
+    fr: "Demander un raisonnement pas à pas (chain-of-thought) vise à améliorer les réponses aux problèmes en plusieurs étapes. L'effet dépend du modèle : utile pour certains, inutile voire contre-productif pour ceux qui raisonnent déjà d'eux-mêmes. Les étapes affichées ne reflètent pas forcément le fonctionnement interne du modèle, et rien ne garantit l'exactitude.",
     ref: "Prompting techniques" },
 
   { id: "b23", cat: "sa_prompt", src: "scrumorg", q: "The first answer to a prompt is generic and misses the point. What is the most effective next step?",
@@ -183,12 +183,12 @@ window.SP_BANKS.aism = [
     fr: "Le context engineering dépasse la rédaction d'un prompt : il s'agit de fournir au modèle tout ce dont il a besoin pour accomplir la tâche (instructions, historique, documents retrouvés, outils), sous la bonne forme et au bon moment.",
     ref: "The New Skill in AI is Not Prompting, It's Context Engineering (Philipp Schmid)" },
 
-  { id: "b25", cat: "sa_prompt", src: "prep", q: "According to the idea of context engineering, why do AI agents most often fail?",
+  { id: "b25", cat: "sa_prompt", src: "prep", q: "According to Philipp Schmid's article on context engineering, why do AI agents most often fail?",
     o: ["They lack the right context, more often than the model itself is at fault",
         "Their prompts are written in a tone that is too polite for the model to follow them",
         "Models refuse any task that is made up of more than a single step",
         "They are given too many examples of the result that is expected"], a: [0],
-    fr: "Selon cette approche, la plupart des échecs d'agents ne viennent plus du modèle mais du contexte : information manquante, mal présentée, ou outils absents.",
+    fr: "Selon Philipp Schmid, la plupart des échecs d'agents ne viennent plus du modèle mais du contexte : information manquante, mal présentée, ou outils absents.",
     ref: "The New Skill in AI is Not Prompting, It's Context Engineering (Philipp Schmid)" },
 
   { id: "b26", cat: "sa_prompt", src: "gen", q: "Which addition to a prompt most directly helps to obtain an answer that can be reused as it is?",
@@ -196,7 +196,7 @@ window.SP_BANKS.aism = [
         "Polite phrases at the beginning and at the end of the prompt",
         "The whole prompt written in capital letters, for emphasis",
         "The same question repeated three times in a row"], a: [0],
-    fr: "Préciser le format (liste, tableau, e-mail), la longueur et le public visé évite de retravailler la réponse.",
+    fr: "Préciser le format (liste, tableau, e-mail), la longueur et le public visé réduit les retouches de forme. Le contenu, lui, reste à vérifier.",
     ref: "Prompting techniques" },
 
   { id: "b27", cat: "sa_prompt", src: "scrumorg", q: "In the 4D AI Fluency Framework, which competency is about effectively describing goals in order to prompt useful AI behaviours and outputs?",

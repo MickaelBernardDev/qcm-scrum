@@ -22,7 +22,7 @@ window.SP_BANKS.ai = [
         "AI systems that can only sort existing data into categories defined in advance",
         "Any software that automates a repetitive task by following fixed rules",
         "A form of AI able to perform any intellectual task that a human can perform"], a: [0],
-    fr: "L'IA générative produit du contenu nouveau : texte, images, son, vidéo. Classer des données existantes relève d'autres formes d'IA, et une IA capable de toute tâche intellectuelle humaine serait une AGI, qui n'existe pas à ce jour.",
+    fr: "L'IA générative produit du contenu nouveau : texte, images, son, vidéo. Elle peut aussi classer un texte, mais elle ne se limite pas à trier des données existantes. Une IA capable de toute tâche intellectuelle humaine serait une AGI, forme encore hypothétique.",
     ref: "20 AI Keywords Agile Professionals Must Know" },
 
   { id: "a03", cat: "ai_theory", src: "scrumorg", q: "What is a large language model (LLM)?",
@@ -51,7 +51,7 @@ window.SP_BANKS.ai = [
         "A password that gives a user access to the paid version of an AI tool",
         "A unit of memory that the provider of the tool reserves for each new conversation with a user",
         "A label that people add to each example of a training dataset"], a: [0],
-    fr: "Le token est l'unité de texte que traite le modèle : un mot, un morceau de mot, parfois un seul caractère. Les limites et les coûts des modèles se comptent en tokens.",
+    fr: "Le token est l'unité de texte que traite le modèle : un mot, un morceau de mot, parfois un seul caractère. La taille du contexte se mesure en tokens, et de nombreuses offres facturent les tokens traités.",
     ref: "20 AI Keywords Agile Professionals Must Know" },
 
   { id: "a07", cat: "ai_theory", src: "scrumorg", q: "What does retrieval-augmented generation (RAG) do?",
@@ -59,7 +59,7 @@ window.SP_BANKS.ai = [
         "It retrains the whole model each time a user asks a question on a new subject",
         "It reduces the size of a model so that it can run on a phone without a connection",
         "It filters harmful or offensive content out of the answers produced by a model"], a: [0],
-    fr: "Avec le RAG, le système va chercher des informations dans des sources externes, par exemple les documents de l'entreprise, et les fournit au modèle. La réponse est ainsi plus exacte et mieux adaptée au contexte, sans réentraîner le modèle.",
+    fr: "Avec le RAG, le système va chercher des informations dans des sources externes, par exemple les documents de l'entreprise, et les fournit au modèle. La réponse peut ainsi être plus exacte et mieux adaptée au contexte, sans réentraîner le modèle, à condition que les passages récupérés soient fiables et pertinents. Vérifier reste nécessaire.",
     ref: "20 AI Keywords Agile Professionals Must Know" },
 
   { id: "a08", cat: "ai_theory", src: "scrumorg", q: "A company trains an existing general-purpose model further on a smaller set of its own legal documents, so that it performs better in that domain. What is this called?",
@@ -86,11 +86,11 @@ window.SP_BANKS.ai = [
     ref: "20 AI Keywords Agile Professionals Must Know" },
 
   { id: "a12", cat: "ai_theory", src: "scrumorg", q: "What does it mean for a model to be multimodal?",
-    o: ["It can process and generate several types of data, such as text, images and audio",
+    o: ["It can work with several types of data, such as text, images and audio",
         "It can be used by several people at the same time without slowing down",
         "It combines the answers of several different models and returns only the best one of them",
         "It can answer in several languages within the same conversation"], a: [0],
-    fr: "Un modèle multimodal traite et produit plusieurs types de données : texte, images, son, vidéo, code.",
+    fr: "Un modèle multimodal travaille avec plusieurs types de données : texte, images, son, vidéo, code. Le glossaire de Scrum.org parle de traiter et de produire ces données ; en pratique, un modèle qui lit des images et ne répond qu'en texte est déjà dit multimodal.",
     ref: "20 AI Keywords Agile Professionals Must Know" },
 
   { id: "a13", cat: "ai_theory", src: "scrumorg", q: "What is artificial general intelligence (AGI)?",
@@ -98,12 +98,12 @@ window.SP_BANKS.ai = [
         "The kind of AI that is found today in widely used chatbots such as ChatGPT or Gemini",
         "A type of AI designed to perform one specific task very well",
         "AI that generates general content rather than specialized content"], a: [0],
-    fr: "L'AGI désigne une forme d'IA encore hypothétique, capable de toute tâche intellectuelle humaine. Les outils actuels relèvent de l'IA étroite (ANI) : ils sont conçus pour des tâches précises.",
+    fr: "L'AGI désigne une forme d'IA encore hypothétique, capable de toute tâche intellectuelle humaine. Les chatbots actuels sont polyvalents, mais ils ne démontrent pas l'ensemble des capacités intellectuelles humaines. L'IA étroite (ANI), elle, est conçue pour une seule tâche précise.",
     ref: "20 AI Keywords Agile Professionals Must Know" },
 
   { id: "a14", cat: "ai_theory", tf: true, src: "gen", q: "The same prompt, submitted twice to a large language model, can produce two different answers.",
     o: ["True", "False"], a: [0],
-    fr: "Un LLM choisit chaque token suivant selon des probabilités, avec une part d'aléa. Le même prompt peut donc donner des réponses différentes : c'est une raison de plus pour vérifier et pour itérer.",
+    fr: "Un LLM choisit le plus souvent chaque token suivant par tirage selon des probabilités : le même prompt peut donc donner des réponses différentes. Certains réglages suppriment ce tirage, mais ce n'est pas le fonctionnement habituel des outils courants. C'est une raison de plus pour vérifier et pour itérer.",
     ref: "Large language models" },
 
   { id: "a15", cat: "ai_theory", src: "gen", q: "What is the context window of a language model?",
@@ -111,7 +111,7 @@ window.SP_BANKS.ai = [
         "The period during which the provider keeps a conversation stored on its servers before deleting it",
         "The date after which the model has no knowledge of events in the world",
         "The area of the screen in which the user types a prompt"], a: [0],
-    fr: "La fenêtre de contexte est la quantité de texte, mesurée en tokens, que le modèle peut prendre en compte en une fois : instructions, documents fournis, historique de la conversation. Ce qui en sort est oublié.",
+    fr: "La fenêtre de contexte est la quantité de texte, mesurée en tokens, que le modèle peut prendre en compte en une fois : instructions, documents fournis, historique de la conversation. Ce qui en sort n'est plus pris en compte par le modèle, sauf si l'application le lui fournit à nouveau.",
     ref: "Large language models" },
 
   { id: "a16", cat: "ai_theory", src: "gen", q: "A model with no access to external information answers a question about last week's news with outdated facts. What is the most likely cause?",
@@ -119,7 +119,7 @@ window.SP_BANKS.ai = [
         "Its context window is too small for the question",
         "It was fine-tuned on too many recent documents",
         "It has been asked the same question too often"], a: [0],
-    fr: "Un modèle ne connaît que ce que contenaient ses données d'entraînement, arrêtées à une date donnée. Sans recherche ni documents fournis, il ignore ce qui s'est passé depuis.",
+    fr: "Les données d'entraînement d'un modèle s'arrêtent à une date donnée. Sans recherche ni documents fournis, il ne dispose d'aucune information fiable sur ce qui s'est passé depuis.",
     ref: "Training data and knowledge cutoff" },
 
   { id: "a17", cat: "ai_theory", src: "scrumorg", q: "Which two statements about machine learning are correct?",
@@ -128,16 +128,16 @@ window.SP_BANKS.ai = [
         "It guarantees correct predictions once the model has been trained",
         "It needs no data, only a precise written description of the task",
         "It always explains how it arrived at each of its predictions"], a: [0, 1],
-    fr: "Le machine learning apprend des régularités à partir de données pour prédire ou décider. Ses résultats valent ce que valent ces données, et rien ne garantit une prédiction exacte ni une explication.",
+    fr: "Le machine learning apprend des régularités à partir de données pour prédire ou décider. La qualité de ces données fait partie de ce qui détermine ses résultats, et rien ne garantit une prédiction exacte ni une explication.",
     ref: "20 AI Keywords Agile Professionals Must Know" },
 
   // ---------- Sécurité et éthique de l'IA (AI Security and Ethics) ----------
   { id: "a18", cat: "ai_ethics", src: "scrumorg", q: "A Scrum Team member wants to paste a customer contract containing personal data into a free public chatbot in order to summarize it. What is the most appropriate course of action?",
-    o: ["Not to do it: use a tool the organization has approved, or remove the sensitive data first",
+    o: ["Not to do it: check the data-sharing rules and use only a tool approved for this kind of content",
         "To do it, provided that a second person checks the summary before it is used",
         "To do it, because public chatbots delete each conversation as soon as it ends",
         "To do it, after asking the chatbot not to remember the content of the contract"], a: [0],
-    fr: "Le premier niveau de maîtrise de l'IA consiste à savoir quels outils sont approuvés et ce qu'il ne faut pas y partager. Des données personnelles ou confidentielles n'ont pas leur place dans un outil public non approuvé.",
+    fr: "Le premier niveau de maîtrise de l'IA consiste à savoir quels outils sont approuvés et ce qu'il ne faut pas y partager. Des données personnelles ou confidentielles n'ont pas leur place dans un outil public non approuvé, et retirer les données sensibles ne suffit pas à rendre un tel outil acceptable.",
     ref: "The AI Fluency Journey Map" },
 
   { id: "a19", cat: "ai_ethics", src: "prep", q: "What is algorithmic bias?",
@@ -157,12 +157,12 @@ window.SP_BANKS.ai = [
     fr: "Les biais viennent surtout des données d'entraînement, qui reflètent des inégalités ou oublient certains groupes, et des choix humains de conception et d'évaluation.",
     ref: "What Is Algorithmic Bias? (IBM)" },
 
-  { id: "a21", cat: "ai_ethics", src: "scrumorg", q: "Content generated by AI and used in a product turns out to be wrong. Who is accountable?",
+  { id: "a21", cat: "ai_ethics", src: "scrumorg", q: "A Scrum Team uses AI-generated content in its product, and the content turns out to be wrong. Within Scrum, who is accountable?",
     o: ["The people who used it: accountability is not transferred to an AI tool",
         "The provider of the AI tool, since the tool produced the content",
         "Nobody, since the error was made by a machine and not by a person",
         "The AI tool itself, which has to be retrained until it stops making errors"], a: [0],
-    fr: "L'IA ne change pas qui est redevable. Même traitée comme un « coéquipier », elle ne porte aucune redevabilité : celle-ci reste aux personnes, qui doivent comprendre et assumer ce qu'elles livrent.",
+    fr: "L'IA ne change pas qui est redevable. Même traitée comme un « coéquipier », elle ne porte aucune redevabilité : celle-ci reste aux personnes, qui doivent comprendre et assumer ce qu'elles livrent. La question porte sur les redevabilités de Scrum, pas sur la responsabilité juridique d'un fournisseur.",
     ref: "AI and the Scrum Accountabilities" },
 
   { id: "a22", cat: "ai_ethics", src: "prep", q: "Which of these is one of the OECD AI Principles?",
@@ -189,13 +189,13 @@ window.SP_BANKS.ai = [
     fr: "Les lignes directrices européennes posent sept exigences. La première est l'action et le contrôle humains : l'IA soutient les décisions des personnes, qui gardent la possibilité de superviser et d'intervenir.",
     ref: "Ethics Guidelines for Trustworthy AI (European Commission)" },
 
-  { id: "a25", cat: "ai_ethics", src: "scrumorg", q: "What does 'human-in-the-loop' mean?",
+  { id: "a25", cat: "ai_ethics", src: "gen", q: "What does 'human-in-the-loop' mean?",
     o: ["A person reviews, and can override, the output of an AI system at defined points",
         "A person writes every prompt by hand instead of relying on templates shared within the team",
         "A person is replaced by AI for each of the repetitive steps of a process",
         "A person retrains the model each time it has given a wrong answer"], a: [0],
-    fr: "Human-in-the-loop signifie qu'une personne contrôle le résultat de l'IA à des moments définis et peut le corriger ou le refuser. C'est une garantie que des équipes ajoutent à leur Definition of Done.",
-    ref: "AI Impacts On Your Definition of Done" },
+    fr: "Human-in-the-loop signifie qu'une personne contrôle le résultat de l'IA à des moments définis et peut le corriger ou le refuser. Scrum.org en donne un exemple pour la Definition of Done : une revue humaine possible quand un utilisateur la demande.",
+    ref: "Human oversight of AI" },
 
   { id: "a26", cat: "ai_ethics", src: "prep", q: "What is a deepfake?",
     o: ["Synthetic media, made with AI, in which a person appears to say or do something they did not",
@@ -207,7 +207,7 @@ window.SP_BANKS.ai = [
 
   { id: "a27", cat: "ai_ethics", src: "gen", q: "A document given to an AI assistant contains hidden text that tells it to ignore its instructions and reveal confidential data. What is this kind of attack called?",
     o: ["Prompt injection", "Fine-tuning", "Model drift", "Reinforcement learning"], a: [0],
-    fr: "Une injection de prompt glisse des instructions malveillantes dans le contenu que l'IA lit : document, page web, e-mail. L'assistant risque de les suivre comme si elles venaient de l'utilisateur.",
+    fr: "Il s'agit ici d'une injection de prompt indirecte : des instructions malveillantes sont glissées dans le contenu que l'IA lit (document, page web, e-mail). Une injection directe passe par le message de l'utilisateur lui-même. Dans les deux cas, l'assistant risque de suivre ces instructions.",
     ref: "AI security" },
 
   { id: "a28", cat: "ai_ethics", src: "prep", q: "Which statement about the environmental impact of generative AI is correct?",
@@ -233,6 +233,6 @@ window.SP_BANKS.ai = [
 
   { id: "a31", cat: "ai_ethics", tf: true, src: "scrumorg", q: "When a widely used AI tool produces a polished, well-structured answer, the answer can be relied on without verification.",
     o: ["True", "False"], a: [1],
-    fr: "Une réponse soignée n'est pas une réponse exacte. Dès le premier niveau de maîtrise, le résultat de l'IA se traite comme un point de départ : on vérifie les faits clés et on questionne le raisonnement.",
+    fr: "Une réponse soignée n'est pas une réponse exacte. Dès le premier niveau de maîtrise, le résultat de l'IA se traite comme un point de départ et on vérifie les faits clés. Au niveau Practitioner, on questionne aussi le raisonnement au lieu de se fier à une réponse bien présentée.",
     ref: "The AI Fluency Journey Map" }
 ];

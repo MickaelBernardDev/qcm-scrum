@@ -31,7 +31,7 @@ window.SP_BANKS.aipo = [
 
   { id: "d04", cat: "pa_stances", src: "scrumorg", q: "Which of these is one of the preferred Product Owner stances that AI can amplify?",
     o: ["The Experimenter", "The Clerk", "The Proxy", "The Project Manager"], a: [0],
-    fr: "The Experimenter fait partie des postures recherchées. Clerk et Proxy désignent au contraire des façons d'exercer le rôle dont l'IA aide à sortir : gérer le backlog et écrire des user stories à longueur de journée. Project Manager n'est pas non plus une posture recherchée.",
+    fr: "The Experimenter fait partie des postures recherchées. Le Clerk (ou Scribe) passe ses journées à consigner des demandes et à écrire des user stories ; le Proxy relaie les décisions d'autres personnes, avec peu d'autonomie. L'article présente l'IA comme un moyen de s'éloigner de ces rôles. Project Manager n'est pas non plus une posture recherchée.",
     ref: "The Product Owner as Orchestrator: A Seventh Stance for the Age of AI" },
 
   { id: "d05", cat: "pa_stances", q: "A Product Owner lets an AI tool order the Product Backlog and publishes the result without looking at it. What is wrong with this?",
@@ -39,7 +39,7 @@ window.SP_BANKS.aipo = [
         "Nothing, provided that the tool was trained on a large amount of market data",
         "The Developers should have been the ones to validate the order proposed by the tool",
         "The stakeholders should have voted on the order before it was published"], a: [0],
-    fr: "Le Product Owner peut déléguer le travail de gestion du Product Backlog, y compris à un outil, mais il en reste redevable. Publier un ordre qu'il n'a pas examiné, c'est renoncer à cette redevabilité.",
+    fr: "Le Product Owner peut s'appuyer sur un outil d'IA pour proposer un ordre, comme il peut déléguer le travail de gestion du Product Backlog. Il en reste redevable : publier cette proposition sans aucun contrôle ne l'en décharge pas.",
     quote: "The Product Owner may do the above work or may delegate the responsibility to others. Regardless, the Product Owner remains accountable.", ref: "Product Owner" },
 
   { id: "d06", cat: "pa_stances", src: "scrumorg", q: "AI makes it easy to generate hundreds of plausible Product Backlog items. What is the Product Owner's primary defence against this backlog inflation?",
@@ -79,12 +79,12 @@ window.SP_BANKS.aipo = [
     fr: "En posture Decision Maker, l'IA aide à prioriser en faisant apparaître des tendances dans les données. La décision reste celle du Product Owner, qui en vérifie le fondement ; cette conduite précise relève de la pratique courante.",
     ref: "The Product Owner as Orchestrator: A Seventh Stance for the Age of AI" },
 
-  { id: "d11", cat: "pa_stances", src: "scrumorg", q: "The PSPO-AI Essentials course relates AI tools to levels of AI implementation. Which three levels does it cover?",
+  { id: "d11", cat: "pa_stances", src: "scrumorg", q: "According to a September 2025 Scrum.org article on the Orchestrator stance, which three levels of AI implementation did the PSPO-AI Essentials class explore with tools?",
     o: ["Prompting, automation and application",
         "Training, tuning and deployment",
         "Data, model and interface",
         "Agentic AI, fully agentic systems and robotics"], a: [0],
-    fr: "Le cours relie les outils à trois des cinq niveaux : Prompting (productivité et créativité), Automation (IA intégrée aux flux et aux tâches répétitives) et Application (fonctionnalités d'IA conçues pour un problème métier). Les niveaux Agentic AI et Fully Agentic Systems n'en faisaient pas partie à la date de l'article (septembre 2025).",
+    fr: "D'après cet article, le cours reliait les outils à trois des cinq niveaux : Prompting (productivité et créativité), Automation (IA intégrée aux flux et aux tâches répétitives) et Application (fonctionnalités d'IA conçues pour un problème métier). Les niveaux Agentic AI et Fully Agentic Systems n'en faisaient pas partie à la date de l'article (septembre 2025).",
     ref: "The Product Owner as Orchestrator: A Seventh Stance for the Age of AI" },
 
   { id: "d12", cat: "pa_stances", interp: true, src: "scrumorg", q: "A Product Owner uses AI to draft an update for stakeholders. What remains essential before it is sent?",
@@ -103,7 +103,7 @@ window.SP_BANKS.aipo = [
   // ---------- IA, découverte produit et Product Backlog ----------
   { id: "d14", cat: "pa_product", src: "scrumorg", q: "What is a sound use of AI when a Product Owner orders the Product Backlog?",
     o: ["Surfacing patterns in feedback and usage data, as input to the Product Owner's choices",
-        "Letting the tool reorder the Product Backlog automatically every night",
+        "Letting the tool set the final order every night, without any review",
         "Ordering the items by the number of times AI mentions them",
         "Replacing the Product Goal with the strongest trend that AI detects"], a: [0],
     fr: "L'IA peut analyser tendances du marché, retours clients et données d'usage pour suggérer des priorités. Ce sont des éléments d'entrée : l'ordre du Product Backlog reste une décision du Product Owner.",
@@ -154,7 +154,7 @@ window.SP_BANKS.aipo = [
         "That the agent also orders the items it adds, so that even more time is saved",
         "That the Developers start working on the new items as soon as they appear",
         "That the customers are told that their request will be delivered"], a: [0],
-    fr: "Un agent d'IA peut surveiller une boîte de réception et créer des éléments de backlog. C'est une tâche répétitive qui se délègue bien, à condition que le Product Owner relise ce qui entre dans le Product Backlog ; cette précaution relève de la pratique courante.",
+    fr: "Un agent d'IA peut surveiller une boîte de réception et créer des éléments de backlog. C'est une tâche répétitive qui se délègue bien, à condition qu'un contrôle adapté soit organisé sur ce qui entre dans le Product Backlog, dont le Product Owner reste redevable. Il peut déléguer cette revue ; cette précaution relève de la pratique courante.",
     ref: "The Product Owner's AI Start Checklist" },
 
   { id: "d21", cat: "pa_product", src: "scrumorg", q: "How can AI support the Sprint Review without changing its purpose?",
@@ -182,11 +182,11 @@ window.SP_BANKS.aipo = [
     ref: "Do We Need to Rewrite Scrum in the Age of AI?" },
 
   { id: "d24", cat: "pa_product", src: "scrumorg", q: "AI frees part of a Scrum Team's capacity during a Sprint. According to Scrum.org's guidance, which question is worth asking?",
-    o: ["Whether it should go to discovery, technical debt or improvement, and not only to more delivery",
+    o: ["Whether it should go to more delivery, or to discovery, technical debt and improving how the team works",
         "How many more Product Backlog items can be added to the Sprint Backlog straight away",
         "By how many people the Scrum Team can be reduced without lowering its output",
         "By how many days the Sprint can be shortened thanks to the time saved"], a: [0],
-    fr: "La capacité libérée n'a pas à aller mécaniquement vers plus de livraison. La question à se poser : découverte, réduction de la dette technique, amélioration du fonctionnement de l'équipe ?",
+    fr: "La capacité libérée n'a pas à aller mécaniquement vers plus de livraison. La question à se poser : livrer plus, ou investir dans la découverte, la réduction de la dette technique et l'amélioration du fonctionnement de l'équipe ?",
     ref: "Inspect and Adapt Your Own Practice" },
 
   { id: "d25", cat: "pa_product", interp: true, src: "prep", q: "A Product Owner plans an AI feature that ranks job applicants. Which concern has to be addressed before it is released?",
@@ -202,7 +202,7 @@ window.SP_BANKS.aipo = [
         "A minimum number of prompts to be written for each Product Backlog item",
         "An exemption from the usual tests for AI features",
         "The name of the model used, in each Sprint Goal"], a: [0],
-    fr: "Quand l'IA entre dans le produit, la Definition of Done gagne une catégorie d'attentes propres à l'IA : absence de réponses biaisées ou toxiques, équité, explicabilité, contrôle humain possible, données sécurisées, conformité à la réglementation.",
+    fr: "Quand l'IA entre dans le produit, l'équipe peut ajouter à sa Definition of Done des attentes propres à l'IA, selon les risques du produit : absence de réponses biaisées ou toxiques, équité, explicabilité, contrôle humain possible, données sécurisées, conformité à la réglementation. L'article les donne comme exemples.",
     ref: "AI Impacts On Your Definition of Done" },
 
   { id: "d27", cat: "pa_product", src: "scrumorg", q: "In the 4D AI Fluency Framework, which competency is about accurately assessing the usefulness of AI outputs and behaviours?",

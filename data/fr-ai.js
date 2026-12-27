@@ -47,7 +47,7 @@ Object.assign(window.SP_FR, {
         "Elle sait générer des images et de la vidéo en plus du texte",
         "Elle sait réaliser toute tâche intellectuelle à la portée d'un être humain"] },
   a12: { q: "Que signifie « multimodal » pour un modèle ?",
-    o: ["Il sait traiter et produire plusieurs types de données : texte, images, son",
+    o: ["Il sait travailler avec plusieurs types de données : texte, images, son",
         "Il peut être utilisé par plusieurs personnes en même temps sans ralentir",
         "Il combine les réponses de plusieurs modèles différents et ne renvoie que la meilleure d'entre elles",
         "Il sait répondre dans plusieurs langues au cours d'une même conversation"] },
@@ -77,7 +77,7 @@ Object.assign(window.SP_FR, {
 
   // ---------- Sécurité et éthique de l'IA ----------
   a18: { q: "Un membre de la Scrum Team veut coller dans un chatbot public gratuit un contrat client contenant des données personnelles, pour le résumer. Quelle est la conduite la plus appropriée ?",
-    o: ["Ne pas le faire : utiliser un outil approuvé par l'organisation, ou retirer d'abord les données sensibles",
+    o: ["Ne pas le faire : vérifier les règles de partage des données et n'utiliser qu'un outil approuvé pour ce type de contenu",
         "Le faire, à condition qu'une deuxième personne vérifie le résumé avant qu'il soit utilisé",
         "Le faire, parce que les chatbots publics suppriment chaque conversation dès qu'elle se termine",
         "Le faire, après avoir demandé au chatbot de ne pas retenir le contenu du contrat"] },
@@ -92,7 +92,7 @@ Object.assign(window.SP_FR, {
         "La vitesse des processeurs sur lesquels tourne le modèle",
         "Le nombre de langues dans lesquelles l'interface est traduite",
         "La longueur des prompts que les utilisateurs écrivent d'habitude"] },
-  a21: { q: "Un contenu généré par IA et utilisé dans un produit se révèle faux. Qui est redevable ?",
+  a21: { q: "Une Scrum Team utilise dans son produit un contenu généré par IA, qui se révèle faux. Dans Scrum, qui est redevable ?",
     o: ["Les personnes qui l'ont utilisé : la redevabilité ne se transfère pas à un outil d'IA",
         "Le fournisseur de l'outil d'IA, puisque c'est l'outil qui a produit le contenu",
         "Personne, puisque l'erreur a été commise par une machine et non par une personne",
