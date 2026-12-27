@@ -139,5 +139,20 @@ Object.assign(window.SP_FR, {
     o: ["Découper le travail en étapes, et donner l'objectif et les contraintes à chaque étape",
         "Demander l'atelier complet en une seule demande courte",
         "Copier un prompt trouvé en ligne pour un atelier semblable, sans rien y changer",
-        "Laisser le modèle choisir lui-même l'objectif de l'atelier"] }
+        "Laisser le modèle choisir lui-même l'objectif de l'atelier"] },
+  b32: { q: "Une organisation prévoit un grand programme de transformation par l'IA pour toutes ses Scrum Teams en même temps. Que privilégient plutôt les recommandations de Scrum.org ?",
+    o: ["De petites expériences menées pendant un Sprint et inspectées à la Sprint Retrospective",
+        "Une pause de tout usage de l'IA jusqu'à ce que le programme soit entièrement conçu et approuvé",
+        "Un seul outil d'IA choisi par la direction et rendu obligatoire pour chaque équipe",
+        "Une équipe à part qui utilise l'IA pour le compte de toutes les Scrum Teams"] },
+  b33: { q: "Deux Scrum Teams d'une même organisation veulent chacune commencer à utiliser un outil d'IA différent. Aucune des deux n'a vérifié les règles de l'organisation sur les outils d'IA. Que devrait d'abord les aider à faire le Scrum Master ?",
+    o: ["Savoir quels outils sont approuvés et quelles données peuvent y être partagées",
+        "Commencer avec les deux outils à la fois et comparer les résultats après quelques Sprints",
+        "Choisir l'outil que la plupart des autres organisations du secteur utilisent déjà",
+        "Attendre que l'organisation ait rédigé une politique d'IA complète pour tous les cas"] },
+  b34: { q: "Dans une Scrum Team, chacun garde ses prompts pour soi et juge les résultats de l'IA à sa façon. Quelle pratique du niveau Advanced de l'AI Fluency Journey Map répond à cette situation ?",
+    o: ["Construire des ressources partagées, comme des modèles de prompts et des critères d'évaluation",
+        "Demander à chacun d'écrire des prompts plus longs et plus détaillés qu'avant",
+        "Réserver l'usage de l'IA au membre le plus expérimenté de la Scrum Team",
+        "Remplacer les prompts par un outil unique qui ne demande aucune instruction"] }
 });

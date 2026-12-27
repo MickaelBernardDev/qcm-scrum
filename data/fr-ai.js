@@ -137,5 +137,20 @@ Object.assign(window.SP_FR, {
   a30: { q: "Dans le 4D AI Fluency Framework, quelle compétence consiste à assumer la responsabilité de ce que l'on fait avec l'IA et de la manière dont on le fait ?",
     o: ["Diligence", "Delegation", "Description", "Discernment"] },
   a31: { q: "Quand un outil d'IA très répandu produit une réponse soignée et bien structurée, on peut s'y fier sans vérification.",
-    o: ["Vrai", "Faux"] }
+    o: ["Vrai", "Faux"] },
+  a32: { q: "Une Scrum Team met en place un agent d'IA pour trier les tickets de support entrants et leur attribuer une étiquette. Quels accès faut-il donner à cet agent ?",
+    o: ["Seulement ce que la tâche exige : lire les tickets et ajouter des étiquettes",
+        "Les droits d'administrateur sur l'outil de tickets, pour qu'il ne soit jamais bloqué dans son travail",
+        "Les mêmes droits que le membre le plus ancien de la Scrum Team",
+        "Un accès complet au départ, à réduire plus tard si un problème survient"] },
+  a33: { q: "Un agent d'IA rédige des réponses aux clients et peut aussi émettre des remboursements. À quel moment une validation humaine est-elle la plus utile ?",
+    o: ["Avant les actions difficiles à annuler, comme l'émission d'un remboursement",
+        "Sur chaque brouillon que l'agent rédige, y compris ceux que personne n'enverra",
+        "Après l'action de l'agent, une fois par mois, au moment d'archiver les journaux",
+        "Nulle part : une étape de validation retire tout l'intérêt d'un agent"] },
+  a34: { q: "Un agent d'IA reçoit une demande qui peut se comprendre de deux façons, dont l'une supprimerait des données clients. Quel comportement faut-il prévoir pour cet agent ?",
+    o: ["S'arrêter et demander à une personne quel sens est voulu",
+        "Choisir le sens qu'il juge le plus probable",
+        "Exécuter les deux sens, pour ne rien oublier",
+        "Exécuter le sens le plus rapide à réaliser et en rendre compte après coup"] }
 });

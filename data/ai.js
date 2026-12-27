@@ -234,5 +234,30 @@ window.SP_BANKS.ai = [
   { id: "a31", cat: "ai_ethics", tf: true, src: "scrumorg", q: "When a widely used AI tool produces a polished, well-structured answer, the answer can be relied on without verification.",
     o: ["True", "False"], a: [1],
     fr: "Une réponse soignée n'est pas une réponse exacte. Dès le premier niveau de maîtrise, le résultat de l'IA se traite comme un point de départ et on vérifie les faits clés. Au niveau Practitioner, on questionne aussi le raisonnement au lieu de se fier à une réponse bien présentée.",
-    ref: "The AI Fluency Journey Map" }
+    ref: "The AI Fluency Journey Map" },
+
+  // ---------- Ajouts : contrôle des agents d'IA (sécurité et éthique) ----------
+  { id: "a32", cat: "ai_ethics", src: "gen", q: "A Scrum Team sets up an AI agent to sort incoming support tickets and label them. Which access should the agent be given?",
+    o: ["Only what the task needs: reading the tickets and adding labels",
+        "Administrator rights on the ticketing tool, so that it is never blocked in its work",
+        "The same rights as the most senior member of the Scrum Team",
+        "Full access at first, to be reduced later if a problem occurs"], a: [0],
+    fr: "Un agent ne reçoit que les droits nécessaires à sa tâche : c'est le principe du moindre privilège. S'il se trompe ou s'il est manipulé, les dégâts restent limités à ce périmètre. Des droits étendus « au cas où » augmentent le risque sans rien apporter à la tâche.",
+    ref: "AI agents and security" },
+
+  { id: "a33", cat: "ai_ethics", src: "gen", q: "An AI agent drafts replies to customers and can also issue refunds. At which point is a human approval step most valuable?",
+    o: ["Before actions that are hard to undo, such as issuing a refund",
+        "On every draft that the agent writes, including those nobody will send",
+        "After the agent has acted, once a month, when the logs are archived",
+        "Nowhere: an approval step removes the benefit of using an agent"], a: [0],
+    fr: "Un contrôle humain se place là où une erreur coûte cher : avant une action difficile à annuler ou qui engage l'organisation, comme un remboursement. Tout valider ferait perdre l'intérêt de l'agent ; ne rien valider laisse passer les erreurs graves. C'est l'idée de points de contrôle choisis délibérément dans un flux de travail.",
+    ref: "Human oversight of AI agents" },
+
+  { id: "a34", cat: "ai_ethics", src: "gen", q: "An AI agent receives a request that can be understood in two ways, and one of them would delete customer data. How should the agent be designed to behave?",
+    o: ["To stop and ask a person which meaning is intended",
+        "To choose the meaning that it judges the most probable",
+        "To carry out both meanings, so that nothing is missed",
+        "To act on the meaning that is quicker to carry out and report on it afterwards"], a: [0],
+    fr: "Face à une demande ambiguë dont une lecture aurait des conséquences graves, un agent bien conçu s'arrête et demande une précision à une personne. Deviner la lecture la plus probable revient à accepter le risque d'une action grave, peut-être irréversible.",
+    ref: "Human oversight of AI agents" }
 ];

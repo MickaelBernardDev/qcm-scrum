@@ -231,5 +231,30 @@ window.SP_BANKS.aism = [
         "Copying a prompt found online for a similar workshop, without changing anything in it",
         "Letting the model choose the goal of the workshop itself"], a: [0],
     fr: "Au niveau Practitioner, on découpe un travail complexe en étapes, on indique dans les prompts l'utilisateur, l'objectif et les contraintes, et on questionne le raisonnement de l'IA plutôt que de se fier à une réponse soignée.",
+    ref: "The AI Fluency Journey Map" },
+
+  // ---------- Ajouts : adoption de l'IA dans l'organisation (L'IA au service du Scrum Master) ----------
+  { id: "b32", cat: "sa_role", src: "scrumorg", q: "An organization plans a large AI transformation program for all of its Scrum Teams at once. What does Scrum.org's guidance favor instead?",
+    o: ["Small experiments run within a Sprint and inspected at the Sprint Retrospective",
+        "A pause in all use of AI until the program has been fully designed and approved",
+        "A single AI tool chosen by management and made mandatory for every team",
+        "A separate team that uses AI on behalf of all the Scrum Teams"], a: [0],
+    fr: "Pour faire évoluer la pratique de l'IA, Scrum.org met en avant de petites expériences plutôt que de grands programmes : on en choisit une, on la mène pendant un Sprint, on apporte ce qu'on a appris à la Sprint Retrospective et on décide quoi changer. C'est la boucle empirique de Scrum appliquée à l'usage de l'IA.",
+    ref: "Inspect and Adapt Your Own Practice" },
+
+  { id: "b33", cat: "sa_role", interp: true, src: "scrumorg", q: "Two Scrum Teams in the same organization each want to start using a different AI tool. Neither team has checked the organization's rules on AI tools. What should the Scrum Master help them to do first?",
+    o: ["Find out which tools are approved and what data may be shared with them",
+        "Start with both tools at once and compare the results after a few Sprints",
+        "Choose the tool that most other organizations in the sector already use",
+        "Wait until the organization has written a complete AI policy for every case"], a: [0],
+    fr: "Savoir quels outils sont approuvés et ce qu'il ne faut pas y partager fait partie du premier niveau de maîtrise de l'IA. Une fois ce cadre clarifié avec l'organisation, un essai limité devient possible. Que ce soit au Scrum Master d'aider à lever ce point, puis de passer par un essai, relève de la pratique courante.",
+    ref: "The AI Fluency Journey Map" },
+
+  { id: "b34", cat: "sa_role", src: "scrumorg", q: "In a Scrum Team, each person keeps private prompts and judges AI output in their own way. Which practice of the Advanced level of the AI Fluency Journey Map addresses this?",
+    o: ["Building shared assets, such as prompt templates and evaluation criteria",
+        "Asking each person to write longer and more detailed prompts than before",
+        "Limiting the use of AI to the most experienced member of the Scrum Team",
+        "Replacing the prompts with a single tool that needs no instructions at all"], a: [0],
+    fr: "Au niveau Advanced, on façonne la manière dont toute l'équipe travaille avec l'IA : on construit des ressources partagées, comme des modèles de prompts et des critères d'évaluation, et on accompagne ses coéquipiers.",
     ref: "The AI Fluency Journey Map" }
 ];
