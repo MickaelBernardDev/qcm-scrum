@@ -242,7 +242,7 @@ window.SP_BANKS.ai = [
         "Administrator rights on the ticketing tool, so that it is never blocked in its work",
         "The same rights as the most senior member of the Scrum Team",
         "Full access at first, to be reduced later if a problem occurs"], a: [0],
-    fr: "Un agent ne reçoit que les droits nécessaires à sa tâche : c'est le principe du moindre privilège. S'il se trompe ou s'il est manipulé, les dégâts restent limités à ce périmètre. Des droits étendus « au cas où » augmentent le risque sans rien apporter à la tâche.",
+    fr: "Un agent ne reçoit que les droits nécessaires à sa tâche : c'est le principe du moindre privilège. S'il se trompe ou s'il est manipulé, il ne peut agir que dans ce périmètre, ce qui réduit les dégâts possibles sans les supprimer : une étiquette erronée peut encore déclencher un traitement automatique. Des droits étendus « au cas où » augmentent le risque sans rien apporter à la tâche.",
     ref: "AI agents and security" },
 
   { id: "a33", cat: "ai_ethics", src: "gen", q: "An AI agent drafts replies to customers and can also issue refunds. At which point is a human approval step most valuable?",
@@ -250,7 +250,7 @@ window.SP_BANKS.ai = [
         "On every draft that the agent writes, including those nobody will send",
         "After the agent has acted, once a month, when the logs are archived",
         "Nowhere: an approval step removes the benefit of using an agent"], a: [0],
-    fr: "Un contrôle humain se place là où une erreur coûte cher : avant une action difficile à annuler ou qui engage l'organisation, comme un remboursement. Tout valider ferait perdre l'intérêt de l'agent ; ne rien valider laisse passer les erreurs graves. C'est l'idée de points de contrôle choisis délibérément dans un flux de travail.",
+    fr: "Un contrôle humain se place là où une erreur coûte cher : avant une action difficile à annuler ou qui engage l'organisation, comme un remboursement. Valider chaque brouillon, même ceux que personne n'enverra, peut ralentir le travail pour un gain de sécurité faible ; ne rien valider laisse passer les erreurs graves. C'est l'idée de points de contrôle choisis délibérément dans un flux de travail.",
     ref: "Human oversight of AI agents" },
 
   { id: "a34", cat: "ai_ethics", src: "gen", q: "An AI agent receives a request that can be understood in two ways, and one of them would delete customer data. How should the agent be designed to behave?",
