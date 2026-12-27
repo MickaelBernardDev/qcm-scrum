@@ -104,8 +104,8 @@ window.SP_BANKS.psf = [
     o: ["Any member of the Scrum Team",
         "Only the Scrum Master",
         "The Scrum Master, except at the Sprint Review, which the Product Owner facilitates",
-        "Someone from outside the Scrum Team, so that the facilitation stays neutral"], a: [0],
-    fr: "N'importe quel membre de la Scrum Team peut faciliter un événement. Un Developer qui connaît bien le produit peut par exemple très bien faciliter un Sprint Planning.",
+        "Only a facilitator from outside the Scrum Team, to keep the facilitation neutral"], a: [0],
+    fr: "N'importe quel membre de la Scrum Team peut faciliter un événement. Un Developer qui connaît bien le produit peut par exemple très bien faciliter un Sprint Planning. Faire appel à un facilitateur extérieur reste possible, mais ce n'est jamais une obligation.",
     ref: "Why is Facilitation Beneficial for Scrum Teams?" },
 
   { id: "f14", cat: "f_stance", q: "According to the Scrum Guide, what does the Scrum Master ensure about the Scrum events?",
@@ -145,7 +145,7 @@ window.SP_BANKS.psf = [
         "Stop the discussion at once, since conflict damages the team",
         "Choose one of the two approaches to save the group's time",
         "Ask both of them to settle the matter between themselves after the session has ended"], a: [0],
-    fr: "Le conflit entre membres d'un groupe est naturel. Tant qu'il s'exprime de façon appropriée, il n'a pas à être étouffé : il se traite de manière constructive et respectueuse, et il fait souvent apparaître de meilleures options.",
+    fr: "Le conflit entre membres d'un groupe est naturel. Tant qu'il s'exprime de façon appropriée, il n'a pas à être étouffé : il se traite de manière constructive et respectueuse, et il peut faire émerger de nouvelles pistes.",
     ref: "Skills and Traits of a Facilitator" },
 
   { id: "f19", cat: "f_stance", src: "scrumorg", q: "How does a skilled facilitator manage time?",
@@ -153,13 +153,13 @@ window.SP_BANKS.psf = [
         "By enforcing the number of minutes that the agenda gives to each of its items",
         "By letting each discussion continue until every single participant has finished speaking",
         "By shortening the session as soon as the energy of the group starts to drop"], a: [0],
-    fr: "Le facilitateur garde le cap sur le résultat à atteindre dans le temps disponible, avec de la souplesse. Une gestion du temps trop stricte étouffe les bonnes conversations ; aucune gestion du temps fait perdre le focus.",
+    fr: "Le facilitateur garde le cap sur le résultat à atteindre dans le temps disponible, avec de la souplesse. Une gestion du temps trop rigide peut étouffer une discussion utile ; sans repères de temps, le groupe risque de perdre de vue son objectif.",
     ref: "Skills and Traits of a Facilitator" },
 
   { id: "f20", cat: "f_stance", src: "scrumorg", q: "A facilitator is preparing a workshop. What is the most useful thing to make clear at the start of the session?",
     o: ["A clear overall objective, ideally shaped with the team",
         "A minute-by-minute agenda that will be followed strictly",
-        "The decision that the group is expected to reach",
+        "The solution that the facilitator wants the group to approve",
         "The order in which the participants will speak"], a: [0],
     fr: "Le facilitateur communique le but de la rencontre de façon claire et concise. Un objectif d'ensemble solide, souvent construit avec l'équipe, guide mieux qu'un ordre du jour rigide.",
     ref: "Skills and Traits of a Facilitator" },
@@ -177,7 +177,7 @@ window.SP_BANKS.psf = [
         "A question that can be answered with yes or no",
         "A leading question that suggests the expected answer",
         "A question addressed to the most experienced person"], a: [0],
-    fr: "Un facilitateur encourage la curiosité et les points de vue différents avec des questions puissantes, le plus souvent ouvertes. Une question fermée ou orientée referme la discussion.",
+    fr: "Un facilitateur encourage la curiosité et les points de vue différents avec des questions puissantes, le plus souvent ouvertes. Une question ouverte encourage l'exploration. Une question fermée peut servir à vérifier une reformulation, tandis qu'une question orientée suggère déjà la réponse.",
     ref: "Skills and Traits of a Facilitator" },
 
   { id: "f23", cat: "f_stance", src: "scrumorg", q: "What does building consensus mean for a facilitator?",
@@ -202,7 +202,7 @@ window.SP_BANKS.psf = [
         "Collecting the status reports by email so that the Daily Scrum can be skipped on busy days",
         "Asking each Developer to report in more detail so that the Scrum Master can plan the day",
         "Running the event and assigning the tasks of the day to each Developer"], a: [0],
-    fr: "Rappeler le but de l'événement aide les Developers à passer du compte rendu de tâches à la collaboration vers le Sprint Goal. Les informations d'avancement peuvent se lire ailleurs, par exemple sur le Sprint Backlog.",
+    fr: "Rappeler le but de l'événement aide les Developers à passer du compte rendu de tâches à la collaboration vers le Sprint Goal. Les informations d'avancement peuvent se lire ailleurs, par exemple sur le Sprint Backlog. C'est l'exemple que donne Scrum.org dans « Why is Facilitation Beneficial for Scrum Teams? ».",
     quote: "The purpose of the Daily Scrum is to inspect progress toward the Sprint Goal and adapt the Sprint Backlog as necessary, adjusting the upcoming planned work.", ref: "Daily Scrum" },
 
   { id: "f26", cat: "f_events", src: "scrumorg", q: "During the Daily Scrum, discussions regularly go into too much detail. Which technique lets any participant signal that it is time to move on?",
@@ -211,7 +211,7 @@ window.SP_BANKS.psf = [
     ref: "Facilitation Techniques for the Daily Scrum" },
 
   { id: "f27", cat: "f_events", q: "A Scrum Master wants to impose a fixed three-question format on the Daily Scrum. What does the Scrum Guide say?",
-    o: ["The Developers select the structure and techniques, as long as the focus stays on the Sprint Goal",
+    o: ["The Developers choose the structure, as long as it focuses on progress toward the Sprint Goal and produces an actionable plan for the next day",
         "The Scrum Master selects the structure, since the Scrum Master ensures that the event takes place",
         "The three questions are mandatory, and each Developer answers them in turn every day",
         "The structure is decided by the Product Owner, who needs the information to forecast"], a: [0],
@@ -219,11 +219,11 @@ window.SP_BANKS.psf = [
     quote: "The Developers can select whatever structure and techniques they want, as long as their Daily Scrum focuses on progress toward the Sprint Goal and produces an actionable plan for the next day of work.", ref: "Daily Scrum" },
 
   { id: "f28", cat: "f_events", src: "scrumorg", q: "The Developers run their Daily Scrum well and keep it focused on the Sprint Goal. How much facilitation does the event need from the Scrum Master?",
-    o: ["Very little: observing, and asking a question only when it helps",
+    o: ["Little or none: if present, observing, and asking only when it helps",
         "As much as usual: opening the event and giving the floor to each person",
         "More than usual: checking that each Developer speaks for the same time",
         "A written summary of the event for the Product Owner each day"], a: [0],
-    fr: "La facilitation est un moyen au service du but de l'événement. Quand les Developers l'atteignent seuls, le facilitateur observe et n'intervient par une question que si cela aide l'équipe à garder son focus.",
+    fr: "La facilitation est un moyen au service du but de l'événement. Quand les Developers l'atteignent seuls, le facilitateur observe et n'intervient par une question que si cela aide l'équipe à garder son focus. La présence du Scrum Master n'est d'ailleurs pas requise au Daily Scrum.",
     ref: "Facilitation Techniques for the Daily Scrum" },
 
   { id: "f29", cat: "f_events", q: "Which lightweight structure can keep Sprint Planning on track?",
@@ -234,7 +234,7 @@ window.SP_BANKS.psf = [
     fr: "Le Sprint Planning traite trois sujets : pourquoi ce Sprint a de la valeur, ce qui peut être fait, et comment le travail choisi sera réalisé. S'y appuyer suffit souvent à structurer l'événement.",
     quote: "Topic One: Why is this Sprint valuable? […] Topic Two: What can be Done this Sprint? […] Topic Three: How will the chosen work get done?", ref: "Sprint Planning" },
 
-  { id: "f30", cat: "f_events", q: "During Sprint Planning, the Scrum Team has selected items but cannot express a Sprint Goal. What is the most helpful move for the facilitator?",
+  { id: "f30", cat: "f_events", q: "During Sprint Planning, the Developers have selected items after discussion with the Product Owner, but the Scrum Team cannot yet express a Sprint Goal. What is the most helpful move for the facilitator?",
     o: ["Asking open questions, such as what would make this Sprint valuable for the stakeholders",
         "Writing a Sprint Goal for the team so that the event can end within its timebox and the work can start",
         "Suggesting that the team works without a Sprint Goal for this Sprint",
@@ -252,7 +252,7 @@ window.SP_BANKS.psf = [
         "Sending the slides in advance so that the stakeholders can read them before the event",
         "Shortening the presentation so that the stakeholders stay attentive until the end",
         "Asking the stakeholders to approve each item formally at the end of the presentation"], a: [0],
-    fr: "La Sprint Review est une séance de travail : on y inspecte le résultat du Sprint et on décide des adaptations à venir. Faire manipuler l'Increment et recueillir les retours en petits groupes sert ce but, ce qu'une présentation ne fait pas.",
+    fr: "La Sprint Review est une séance de travail : on y inspecte le résultat du Sprint et on décide des adaptations à venir. Faire manipuler l'Increment et recueillir les retours en petits groupes sert ce but. Une présentation peut lancer l'inspection ; si elle occupe toute la séance, les participants n'ont plus l'occasion de discuter des adaptations à venir.",
     quote: "The Sprint Review is a working session and the Scrum Team should avoid limiting it to a presentation.", ref: "Sprint Review" },
 
   { id: "f33", cat: "f_events", src: "scrumorg", q: "At a Sprint Review, a stakeholder sharply criticizes a new feature and the Developers start to defend their choices. What should the facilitator encourage?",
@@ -264,11 +264,11 @@ window.SP_BANKS.psf = [
     ref: "Facilitation Techniques for the Sprint Review" },
 
   { id: "f34", cat: "f_events", src: "scrumorg", q: "Forty stakeholders attend a Sprint Review, and only a handful of them ever speak. Which format helps everyone to engage with the Increment?",
-    o: ["A bazaar or World Café, where small groups move between stations",
+    o: ["A Sprint Review Bazaar, with stations where participants try the Increment",
         "A longer presentation, with all questions kept for the end",
         "A survey sent after the event, in place of the discussion",
         "A shorter guest list, limited to five senior stakeholders"], a: [0],
-    fr: "Les formats en bazar ou en World Café répartissent les participants en petits groupes qui tournent entre plusieurs postes. Chacun peut ainsi essayer le produit et donner son avis, ce qu'un grand groupe ne permet pas.",
+    fr: "En mode bazar, chaque fonctionnalité livrée a son stand, et les participants choisissent ceux qu'ils visitent. Les petits groupes multiplient les occasions d'essayer le produit et de donner un avis. Le World Café, autre format proposé par Scrum.org, fait changer les participants de table au fil des discussions.",
     ref: "Facilitation Techniques for the Sprint Review" },
 
   { id: "f35", cat: "f_events", q: "A team's Sprint Retrospectives produce long lists of problems, but nothing changes from one Sprint to the next. Where should the facilitator put the focus?",
@@ -276,7 +276,7 @@ window.SP_BANKS.psf = [
         "On collecting an even more complete list of problems before discussing any of them",
         "On recording all the problems in a report for the management of the organization",
         "On shortening the event, since its discussions have no effect on the next Sprint"], a: [0],
-    fr: "La Sprint Retrospective sert à identifier les changements les plus utiles, et les plus importants sont traités dès que possible. Le facilitateur aide donc l'équipe à converger sur peu d'actions, clairement définies.",
+    fr: "La Sprint Retrospective sert à identifier les changements les plus utiles, et les plus importants sont traités dès que possible. Le facilitateur aide donc l'équipe à converger sur peu d'actions, clairement définies. La fiche de facilitation de Scrum.org pour cet événement lui demande d'ailleurs de construire un consensus et de définir clairement les prochaines étapes.",
     quote: "The Scrum Team identifies the most helpful changes to improve its effectiveness.", ref: "Sprint Retrospective" },
 
   { id: "f36", cat: "f_events", src: "scrumorg", q: "What is the purpose of reading the Prime Directive at the start of a Sprint Retrospective?",
@@ -287,12 +287,12 @@ window.SP_BANKS.psf = [
     fr: "La Prime Directive, proposée par Norman Kerth, pose un cadre de sécurité : on part du principe que chacun a fait de son mieux avec ce qu'il savait et les moyens dont il disposait. La rétrospective cherche à améliorer, pas à désigner des coupables.",
     ref: "Facilitation Techniques for the Sprint Retrospective" },
 
-  { id: "f37", cat: "f_events", src: "scrumorg", q: "In a team's Sprint Retrospectives, the first idea voiced by the most experienced Developer is usually adopted without discussion. Which technique helps to avoid this groupthink?",
+  { id: "f37", cat: "f_events", src: "scrumorg", q: "In a team's Sprint Retrospectives, the first idea voiced by the most experienced Developer is usually adopted without discussion. To avoid this groupthink, which technique lets everyone produce ideas before hearing anyone else's?",
     o: ["Everyone writes their ideas down silently before they are shared and grouped",
         "The most experienced Developer is asked to speak last instead of speaking first",
         "The Scrum Master proposes the first idea instead of the Developer",
         "The team votes on the first idea straight away to save time"], a: [0],
-    fr: "Le brainstorming silencieux fait diverger avant de converger : chacun produit ses idées sans être influencé, puis le groupe les partage et les regroupe. Changer seulement l'ordre de parole laisse l'effet d'ancrage intact.",
+    fr: "Le brainstorming silencieux fait diverger avant de converger : chacun produit ses idées sans être influencé, puis le groupe les partage et les regroupe. Faire parler en dernier la personne la plus écoutée réduit son influence, mais les autres continuent de s'influencer entre eux.",
     ref: "Facilitation Techniques for the Sprint Retrospective" },
 
   { id: "f38", cat: "f_events", interp: true, q: "A manager asks to attend the Sprint Retrospective 'to see how the team is doing'. Several team members say they would speak less freely. What is the most appropriate response from the Scrum Master?",
@@ -352,13 +352,13 @@ window.SP_BANKS.psf = [
     fr: "Diverger ouvre le champ : on produit beaucoup d'idées sans les juger. Converger le referme : on regroupe, on évalue, on choisit. Mélanger les deux pousse le groupe à s'arrêter sur la première idée acceptable.",
     ref: "Facilitation Techniques for the Sprint Retrospective" },
 
-  { id: "f45", cat: "f_techniques", interp: true, src: "scrumorg", q: "After a proposal, the facilitator asks for a 'fist of five'. Most participants show four or five fingers, and one person shows two. What should happen next?",
+  { id: "f45", cat: "f_techniques", src: "scrumorg", q: "A team has agreed to go ahead with a proposal only if everyone shows at least three fingers in a 'fist of five'. Most participants show four or five fingers, and one person shows two. What should happen next?",
     o: ["That person is invited to share their concern before the group moves on",
         "The group moves on to the next topic, since a clear majority supports the proposal",
         "That person is asked to vote again in line with the majority",
         "The whole discussion starts again from the beginning"], a: [0],
-    fr: "Le fist of five mesure le degré d'accord, de zéro à cinq doigts. Un vote bas n'est pas un obstacle à écarter : c'est une information. Écouter la réserve peut améliorer la proposition, et c'est ce qui distingue un consensus d'un vote majoritaire. La façon d'exploiter un vote bas relève de la pratique courante.",
-    ref: "Facilitation Techniques for the Sprint Retrospective" },
+    fr: "Le fist of five mesure le degré d'accord, d'un à cinq doigts. L'équipe convient d'abord du niveau de consensus requis. Ici, ce seuil n'est pas atteint : le groupe discute, ajuste la proposition, puis vote à nouveau. Inviter la personne à préciser sa réserve ouvre cette discussion.",
+    ref: "Five Ways to Build Consensus" },
 
   { id: "f46", cat: "f_techniques", interp: true, src: "scrumorg", q: "During a session, a participant raises a topic that is important but unrelated to the session's objective. What is the most appropriate way to handle it?",
     o: ["Note it visibly in a 'parking lot' and agree on when it will be dealt with",
@@ -373,7 +373,7 @@ window.SP_BANKS.psf = [
         "The Scrum Master, who then presents it to the team",
         "The human resources department of the organization",
         "The longest-serving member of the Scrum Team"], a: [0],
-    fr: "Un accord d'équipe n'a de valeur que si l'équipe l'a construit elle-même : c'est ce qui crée l'adhésion et un cadre sûr. Un texte imposé de l'extérieur reste une règle de plus.",
+    fr: "Construire l'accord ensemble permet à chacun d'exprimer ses besoins et favorise l'adhésion aux règles retenues. Un texte imposé de l'extérieur risque de rester une règle de plus.",
     ref: "Facilitation Techniques for the Sprint Retrospective" },
 
   { id: "f48", cat: "f_techniques", src: "scrumorg", q: "What is the Six Thinking Hats technique used for?",
@@ -385,11 +385,11 @@ window.SP_BANKS.psf = [
     ref: "Facilitation Techniques for the Sprint Retrospective" },
 
   { id: "f49", cat: "f_techniques", src: "scrumorg", q: "How does the Perfection Game work?",
-    o: ["Each person rates something out of ten and says what would make it a ten",
+    o: ["Each person rates something from 1 to 10, says what they liked, then what would make it a 10",
         "Each person lists the defects found in the Increment during the Sprint",
-        "The team compares its results with those of the best team in the organization",
+        "The team compares its Sprint results with those of the best-performing team in the whole organization",
         "The facilitator rewards the participant who proposes the best idea"], a: [0],
-    fr: "Dans le Perfection Game, chacun donne une note sur dix, dit ce qu'il a apprécié, puis ce qui manquerait pour atteindre dix. Le retour est ainsi tourné vers l'amélioration plutôt que vers la critique.",
+    fr: "Dans le Perfection Game, chacun donne une note de 1 à 10, dit ce qu'il a apprécié, puis ce qui manquerait pour atteindre 10. Le retour est ainsi tourné vers l'amélioration plutôt que vers la critique.",
     ref: "Facilitation Techniques for the Sprint Retrospective" },
 
   { id: "f50", cat: "f_techniques", src: "scrumorg", q: "What are personal maps used for in a team?",
@@ -397,7 +397,7 @@ window.SP_BANKS.psf = [
         "Describing the skills that each person must still acquire",
         "Showing the tasks that each person has in progress",
         "Recording the working hours of each team member"], a: [0],
-    fr: "Une personal map est une carte que chacun dessine sur lui-même : parcours, centres d'intérêt, valeurs, proches. La partager aide les membres de l'équipe à mieux se connaître, ce qui renforce l'empathie et la collaboration.",
+    fr: "Une personal map représente ce qui compte pour une personne : parcours, centres d'intérêt, valeurs, proches. On peut dessiner la sienne ou construire celle d'un collègue pour mieux le connaître, ce qui renforce l'empathie et la collaboration.",
     ref: "Facilitation Techniques for the Sprint Retrospective" },
 
   { id: "f51", cat: "f_techniques", src: "scrumorg", q: "What should guide the choice of a facilitation technique?",
@@ -413,7 +413,7 @@ window.SP_BANKS.psf = [
         "Did you finish the task you were working on yesterday?",
         "Don't you think we should reduce the scope of this Sprint?",
         "Who is responsible for the delay on this item?"], a: [0],
-    fr: "Une question puissante est ouverte et invite à réfléchir sans suggérer de réponse. Les trois autres sont fermée, orientée, ou à la recherche d'un coupable : elles referment la discussion.",
+    fr: "Une question puissante invite à réfléchir et prend souvent une forme ouverte. Ici, la bonne réponse fait explorer les conditions de réussite du Sprint Goal sans suggérer de solution. Les trois autres sont fermée, orientée, ou à la recherche d'un coupable.",
     ref: "Facilitation Techniques for the Daily Scrum" },
 
   { id: "f53", cat: "f_techniques", interp: true, src: "scrumorg", q: "How is the agenda of a Lean Coffee session built?",
