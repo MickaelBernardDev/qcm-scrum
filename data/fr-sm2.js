@@ -4,7 +4,7 @@ window.SP_FR = window.SP_FR || {};
 Object.assign(window.SP_FR, {
   // ---------- Empirisme et cadre Scrum en situation ----------
   m01: { q: "Le Sprint Planning arrive à la fin de sa timebox. La Scrum Team a un Sprint Goal et un plan initial pour les éléments sélectionnés du Product Backlog, détaillé seulement pour les premiers jours, et certains aspects de plusieurs éléments restent flous. Quelle est la façon la plus appropriée de procéder ?",
-    o: ["Commencer le Sprint et continuer à clarifier les éléments restants au fil du travail",
+    o: ["Clore le Sprint Planning dans sa timebox et continuer à clarifier les éléments restants au fil du travail",
         "Prolonger le Sprint Planning jusqu'à ce que chaque élément sélectionné ait un découpage complet en tâches",
         "Reporter le début du Sprint d'un jour pour que le Product Owner réécrive les éléments",
         "Retirer du Sprint Backlog, avant de commencer, tout élément qui n'est pas entièrement compris"] },

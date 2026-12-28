@@ -5,7 +5,7 @@ window.SP_BANKS = window.SP_BANKS || {};
 window.SP_BANKS.sm2 = [
   // ---------- Empirisme et cadre Scrum en situation ----------
   { id: "m01", cat: "m_frame", q: "Sprint Planning is reaching the end of its timebox. The Scrum Team has a Sprint Goal and an initial plan for the selected Product Backlog items, detailed only for the first few days, and some aspects of several items are still unclear. What is the most appropriate way to proceed?",
-    o: ["Start the Sprint and keep clarifying the remaining items as the work progresses",
+    o: ["Conclude Sprint Planning within its timebox and keep clarifying the remaining items as the work progresses",
         "Extend Sprint Planning until every selected item has a complete task breakdown",
         "Postpone the start of the Sprint by one day so that the Product Owner can rewrite the items",
         "Remove every item that is not fully understood from the Sprint Backlog before starting"], a: [0],
