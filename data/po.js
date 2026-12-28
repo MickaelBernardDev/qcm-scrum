@@ -94,7 +94,7 @@ window.SP_BANKS.po = [
     fr: "Le guide 2020 n'impose aucun critère d'ordonnancement. Le Product Owner ordonne pour maximiser la valeur et atteindre le Product Goal. Valeur, risque, dépendances et apprentissage sont des critères courants. Réponse déduite du guide.",
     quote: "The Product Owner is accountable for maximizing the value of the product resulting from the work of the Scrum Team. How this is done may vary widely across organizations, Scrum Teams, and individuals.", ref: "Product Owner" },
   { id: "p23", cat: "backlog", q: "Several Scrum Teams work on the same product. According to the Scrum Guide, how many Product Backlogs and Product Owners should they share?",
-    o: ["One Product Backlog and one Product Owner", "One Product Backlog per team and one Product Owner", "One Product Backlog and one Product Owner per team", "One Product Backlog per team and one Product Owner per team"], a: [0],
+    o: ["One Product Backlog and one Product Owner", "One Product Backlog per team and one Product Owner", "One Product Backlog for all teams and one Product Owner per team", "One Product Backlog per team and one Product Owner per team"], a: [0],
     fr: "Les équipes qui travaillent sur un même produit devraient partager un seul Product Backlog et un seul Product Owner, quel que soit leur nombre.",
     quote: "Therefore, they should share the same Product Goal, Product Backlog, and Product Owner.", ref: "Scrum Team" },
   { id: "p24", cat: "backlog", q: "What is the Product Backlog for the Scrum Team?",

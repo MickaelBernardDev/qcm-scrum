@@ -45,7 +45,7 @@ Object.assign(window.SP_FR, {
   p22: { q: "Quelle affirmation décrit le mieux la façon dont un Product Owner devrait ordonner le Product Backlog ?",
     o: ["Dans l'ordre qui sert le mieux le Product Goal et maximise la valeur, en pesant des aspects comme la valeur, le risque et les dépendances", "Par taille, les plus petits éléments en premier", "Par date à laquelle chaque élément a été demandé", "Selon le rang hiérarchique de la partie prenante qui a demandé chaque élément"] },
   p23: { q: "Plusieurs Scrum Teams travaillent sur le même produit. Selon le Scrum Guide, combien de Product Backlogs et de Product Owners devraient-elles partager ?",
-    o: ["Un Product Backlog et un Product Owner", "Un Product Backlog par équipe et un Product Owner", "Un Product Backlog et un Product Owner par équipe", "Un Product Backlog par équipe et un Product Owner par équipe"] },
+    o: ["Un Product Backlog et un Product Owner", "Un Product Backlog par équipe et un Product Owner", "Un Product Backlog pour toutes les équipes et un Product Owner par équipe", "Un Product Backlog par équipe et un Product Owner par équipe"] },
   p24: { q: "Qu'est-ce que le Product Backlog pour la Scrum Team ?",
     o: ["La source unique du travail entrepris par la Scrum Team", "Une source de travail parmi d'autres, à côté des demandes de la direction", "La source des nouvelles fonctionnalités seulement : les bugs sont traités à part", "Une liste de souhaits que les Developers peuvent ignorer"] },
   p25: { q: "Le travail ne fait partie de l'Increment qu'une fois formellement accepté par le Product Owner à la Sprint Review.", o: ["Vrai", "Faux"] },
