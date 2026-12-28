@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QCM certifications Scrum</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Application de QCM pour préparer les certifications Scrum.org PSPO I, PSM I, PSM II, PSK I, PSF Skills, PSM-AI Essentials et PSPO-AI Essentials. On y répond à des questions originales en anglais, en mode apprentissage avec explication en français et source indiquée (Scrum Guide 2020, Kanban Guide for Scrum Teams, ressource de Scrum.org ou recommandée par Scrum.org, notion générale d'IA), ou en examen blanc chronométré avec seuil à 85 %. Une traduction française facultative s'affiche sous les questions des sept banques. La page ressemble à une feuille de réponses d'examen, avec des cases à cocher au stylo bleu. Autres noms : quiz Scrum, examen blanc Scrum, entraînement Product Owner, Scrum Master, Scrum avec Kanban, facilitation et intelligence artificielle.">
+<meta name="claude:search" content="Application de QCM pour préparer les certifications Scrum.org PSPO I, PSM I, PSM II, PSK I, PSF Skills, PSM-AI Essentials et PSPO-AI Essentials. On y répond à des questions originales en anglais, en mode apprentissage avec explication en français et source indiquée (Scrum Guide 2020, Kanban Guide for Scrum Teams, ressource de Scrum.org ou recommandée par Scrum.org, notion générale d'IA), ou en examen blanc chronométré avec seuil à 85 %. Une fois la question corrigée, un clic sur une mauvaise option affiche pourquoi elle ne convient pas. Une traduction française facultative s'affiche sous les questions des sept banques. La page ressemble à une feuille de réponses d'examen, avec des cases à cocher au stylo bleu. Autres noms : quiz Scrum, examen blanc Scrum, entraînement Product Owner, Scrum Master, Scrum avec Kanban, facilitation et intelligence artificielle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -218,6 +218,17 @@ button.opt[aria-disabled="true"] { cursor: default; }
 .opt.right .note { color: var(--good); }
 .opt.wrong .note { color: var(--bad); }
 
+/* Question corrigée : une mauvaise option s'ouvre sur son explication, posée juste sous elle. */
+.opt-box { display: flex; flex-direction: column; }
+.opt-box.open > .opt { border-radius: 12px 12px 0 0; }
+.why-hint { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.opt.wrong .why-hint { color: var(--ink); opacity: .85; }
+.why-hint::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .12s; }
+.opt-box.open .why-hint::after { margin-top: 4px; transform: rotate(-135deg); }
+.why { padding: 10px 14px 12px 60px; border: 1.5px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; background: var(--sheet); font-size: 16px; overflow-wrap: anywhere; }
+.opt.wrong + .why { border-color: var(--bad); }
+button.opt:hover + .why { border-color: var(--pen); }
+
 .q-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .q-actions .spacer { flex: 1 1 0; }
 
@@ -288,6 +299,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 1px 5px; border: 
 .review-body { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 18px; }
 .review-body .options { gap: 6px; }
 .review-body .opt { padding: 8px 12px; }
+.review-body .why { padding: 8px 12px 10px 58px; background: var(--paper); }
 
 /* Dialogue */
 dialog { width: min(460px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--sheet); color: var(--ink); }
@@ -312,6 +324,7 @@ dialog .dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20p
   body { font-size: 16px; }
   .q-fr { font-size: 15px; }
   .o-fr { font-size: 14px; }
+  .why, .review-body .why { padding-left: 14px; font-size: 15px; }
   .page { padding: 24px 16px 48px; }
   .bar-in { padding: 8px 16px; flex-wrap: nowrap; gap: 10px; }
   .bar-title { line-height: 1.15; }
@@ -351,6 +364,15 @@ dialog .dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20p
 <script src="data/fr-ai.js"></script>
 <script src="data/fr-aism.js"></script>
 <script src="data/fr-aipo.js"></script>
+<script src="data/why-core.js"></script>
+<script src="data/why-po.js"></script>
+<script src="data/why-sm.js"></script>
+<script src="data/why-sm2.js"></script>
+<script src="data/why-psk.js"></script>
+<script src="data/why-psf.js"></script>
+<script src="data/why-ai.js"></script>
+<script src="data/why-aism.js"></script>
+<script src="data/why-aipo.js"></script>
 <script src="app.js"></script>
 <!-- Polices en dernier : sans réseau, la page s'affiche tout de suite avec les polices du système. -->
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">

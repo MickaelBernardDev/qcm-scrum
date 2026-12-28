@@ -1,6 +1,7 @@
 /* QCM Scrum : logique de l'application (script simple, sans dépendance).
    Plan : configuration, utilitaires, progression, synchronisation, export et import, sessions, vues, clavier, démarrage.
-   Les questions viennent de data/*.js (window.SP_BANKS), leurs traductions de data/fr-*.js (window.SP_FR). */
+   Les questions viennent de data/*.js (window.SP_BANKS), leurs traductions de data/fr-*.js (window.SP_FR),
+   l'explication de chaque mauvaise option de data/why-*.js (window.SP_WHY). */
 (() => {
   'use strict';
 
@@ -92,6 +93,7 @@
   }
 
   const FRENCH = window.SP_FR || {};
+  const WHY = window.SP_WHY || {};
 
   /* ---------- Utilitaires ---------- */
   const app = document.getElementById('app');
@@ -596,6 +598,10 @@
   }
 
   const isRight = (q, sel) => sel.length === q.a.length && q.a.every(i => sel.includes(i));
+  // Pourquoi une mauvaise option ne convient pas, quand ce texte existe (les questions Vrai/Faux n'en ont pas).
+  const whyText = (q, index) => (q.a.includes(index) ? null : WHY[q.id]?.[index]) || null;
+  // À la correction, l'explication des mauvaises options cochées est déjà ouverte.
+  const wrongPicks = (q, sel) => sel.filter(i => whyText(q, i));
   const current = () => state.session.items[state.session.i];
   const answeredCount = s => s.items.filter(it => (s.mode === 'exam' ? it.sel.length : it.done)).length;
 
@@ -612,8 +618,10 @@
   function validate() {
     const it = current();
     if (it.done || !it.sel.length) return;
+    const q = QUESTIONS.get(it.id);
     it.done = true;
-    it.ok = isRight(QUESTIONS.get(it.id), it.sel);
+    it.ok = isRight(q, it.sel);
+    it.open = wrongPicks(q, it.sel);
     recordAnswer(it.id, it.ok);
     saveProgress();
     saveSession();
@@ -621,6 +629,14 @@
     live.textContent = it.ok ? 'Bonne réponse' : 'Mauvaise réponse';
     app.querySelector('.q-actions')?.scrollIntoView({ block: 'nearest' });
     app.querySelector('.verdict')?.scrollIntoView({ block: 'nearest' });
+  }
+
+  // Affiche ou masque l'explication d'une mauvaise option, en session comme dans la correction finale.
+  function toggleWhy(it, index) {
+    const open = it.open || [];
+    it.open = open.includes(index) ? open.filter(i => i !== index) : [...open, index];
+    if (state.view === 'quiz') saveSession();
+    render();
   }
 
   function moveTo(index) {
@@ -638,7 +654,9 @@
     saveSession();
     if (exam) {
       for (const it of s.items) {
-        it.ok = isRight(QUESTIONS.get(it.id), it.sel);
+        const q = QUESTIONS.get(it.id);
+        it.ok = isRight(q, it.sel);
+        it.open = wrongPicks(q, it.sel);
         if (it.sel.length) recordAnswer(it.id, it.ok);
       }
     }
@@ -728,7 +746,7 @@
       el('header', { class: 'masthead' },
         el('div', { class: 'brand' }, el('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'QCM Scrum'),
         heading('Entraîne-toi pour tes certifications Scrum.org'),
-        el('p', { class: 'lead' }, 'Les questions sont en anglais, comme à l\'examen. Chaque réponse est expliquée en français et indique sa source' + NB + ': un passage du Scrum Guide 2020 ou du Kanban Guide for Scrum Teams, une ressource de Scrum.org ou recommandée par Scrum.org, ou une notion générale d\'IA.')
+        el('p', { class: 'lead' }, 'Les questions sont en anglais, comme à l\'examen. Chaque réponse est expliquée en français et indique sa source' + NB + ': un passage du Scrum Guide 2020 ou du Kanban Guide for Scrum Teams, une ressource de Scrum.org ou recommandée par Scrum.org, ou une notion générale d\'IA. Après la correction, un clic sur une mauvaise option affiche pourquoi elle ne convient pas.')
       ),
       saved && resumeBanner(saved),
       el('div', { class: 'banks' }, BANKS.map(bankCard)),
@@ -919,22 +937,20 @@
     const q = QUESTIONS.get(it.id);
     const multi = q.a.length > 1;
     const french = showsFrench(s.mode);
-    const options = it.ord.map((index, pos) => {
-      const checked = it.sel.includes(index);
-      const mark = it.done ? optionMark(q, it, index) : null;
-      return el('button', {
-        type: 'button', class: 'opt' + (multi ? ' multi' : '') + (mark ? ' ' + mark.cls : ''), key: 'opt-' + index,
-        role: multi ? 'checkbox' : 'radio', 'aria-checked': String(checked), 'aria-disabled': it.done && 'true',
+    const options = it.ord.map((index, pos) => (it.done
+      ? correctedOption(q, it, index, pos, french, true)
+      : el('button', {
+        type: 'button', class: 'opt' + (multi ? ' multi' : ''), key: 'opt-' + index,
+        role: multi ? 'checkbox' : 'radio', 'aria-checked': String(it.sel.includes(index)),
         onclick: () => toggleOption(index)
-      }, optionContent(q, index, pos, mark, french));
-    });
+      }, optionContent(q, index, pos, null, french))));
     return el('section', { class: 'question' },
       el('div', { class: 'q-meta' }, el('span', { class: 'tag' }, CATS[q.cat]), el('span', { class: 'hint' }, hintFor(q)),
         frenchToggle(s.mode, s.items.map(item => item.id))),
       el('div', { class: 'q-head' },
         heading(q.q, { class: 'q-text' + (q.q.length > 170 ? ' long' : ''), lang: 'en', id: 'q-text' }),
         french && frenchText('p', 'q-fr', FRENCH[q.id]?.q)),
-      el('div', { class: 'options', role: multi ? 'group' : 'radiogroup', 'aria-labelledby': 'q-text' }, options),
+      el('div', { class: 'options', role: multi || it.done ? 'group' : 'radiogroup', 'aria-labelledby': 'q-text' }, options),
       it.done && el('div', { class: 'verdict' + (it.ok ? '' : ' ko') },
         el('h3', null, it.ok ? 'Bonne réponse' : 'Mauvaise réponse'), explanation(q)),
       el('div', { class: 'q-actions' }, exam ? examActions(s, it) : mainButton())
@@ -950,12 +966,30 @@
     return checked ? { cls: 'wrong', note: 'Ta réponse' } : null;
   }
 
-  function optionContent(q, index, pos, mark, french) {
+  function optionContent(q, index, pos, mark, french, hint) {
     return [
       el('span', { class: 'mk', 'aria-hidden': 'true' }, LETTERS[pos]),
       el('span', { class: 'tx' }, el('span', { lang: 'en' }, q.o[index]),
-        french && frenchText('span', 'o-fr', FRENCH[q.id]?.o?.[index]), mark && el('span', { class: 'note' }, mark.note))
+        french && frenchText('span', 'o-fr', FRENCH[q.id]?.o?.[index]), mark && el('span', { class: 'note' }, mark.note),
+        hint && el('span', { class: 'why-hint' }, typo('Pourquoi pas cette réponse ?')))
     ];
+  }
+
+  // Option d'une question corrigée. Une mauvaise option qui a son explication est un bouton : il l'affiche ou la masque.
+  // En session, les clés sont celles des options avant correction, pour que le focus reste en place.
+  function correctedOption(q, it, index, pos, french, quiz) {
+    const mark = optionMark(q, it, index);
+    const cls = 'opt' + (q.a.length > 1 ? ' multi' : '') + (mark ? ' ' + mark.cls : '');
+    const why = whyText(q, index);
+    if (!why) return el('div', { class: cls, key: quiz && 'opt-' + index, tabindex: quiz && '-1' }, optionContent(q, index, pos, mark, french));
+    const open = !!it.open?.includes(index);
+    const id = 'why-' + q.id + '-' + index;
+    return el('div', { class: 'opt-box' + (open ? ' open' : '') },
+      el('button', {
+        type: 'button', class: cls, key: quiz ? 'opt-' + index : 'opt-' + q.id + '-' + index,
+        'aria-expanded': String(open), 'aria-controls': open && id, onclick: () => toggleWhy(it, index)
+      }, optionContent(q, index, pos, mark, french, true)),
+      open && el('p', { class: 'why', id, lang: 'fr' }, typo(why)));
   }
 
   function explanation(q) {
@@ -1023,7 +1057,8 @@
       el('ul', { class: 'sheet-legend' }, legend.map(([cls, text]) => el('li', { class: cls }, el('i', { 'aria-hidden': 'true' }), text))),
       el('p', { class: 'keys' }, 'Clavier' + NB + ': ', kbd('A'), ' à ', kbd('F'), ' ou ', kbd('1'), ' à ', kbd('6'), ' pour cocher, ',
         kbd('Entrée'), exam ? ' pour continuer, ' : ' pour valider puis continuer.', exam && kbd('←'), exam && ' ', exam && kbd('→'), exam && ' pour changer de question.',
-        hasFrench(s.items.map(it => it.id)) && [' ', kbd('T'), ' pour la traduction.']));
+        hasFrench(s.items.map(it => it.id)) && [' ', kbd('T'), ' pour la traduction.'],
+        !exam && s.items.some(it => WHY[it.id]) && ' Après la correction, un clic sur une mauvaise option, ou sa lettre, affiche pourquoi elle ne convient pas.'));
   }
 
   /* Résultat */
@@ -1075,17 +1110,13 @@
 
   function reviewItem(it, french) {
     const q = QUESTIONS.get(it.id);
-    const multi = q.a.length > 1;
     return el('details', { class: 'review-item' + (it.ok ? '' : ' ko') },
       el('summary', { key: 'item-' + it.id },
         el('span', { class: 'state' }, it.ok ? 'Juste' : it.sel.length ? 'Faux' : 'Vide'),
         el('span', null, el('span', { lang: 'en' }, q.q), french && frenchText('span', 'o-fr', FRENCH[q.id]?.q))),
       el('div', { class: 'review-body' },
         !it.sel.length && el('p', null, 'Tu n\'as pas répondu à cette question.'),
-        el('div', { class: 'options' }, it.ord.map((index, pos) => {
-          const mark = optionMark(q, it, index);
-          return el('div', { class: 'opt' + (multi ? ' multi' : '') + (mark ? ' ' + mark.cls : '') }, optionContent(q, index, pos, mark, french));
-        })),
+        el('div', { class: 'options' }, it.ord.map((index, pos) => correctedOption(q, it, index, pos, french))),
         explanation(q)));
   }
 
@@ -1137,10 +1168,12 @@
     // e.code : sur un clavier AZERTY, les chiffres du haut demandent Maj.
     const digit = /^(?:Digit|Numpad)([1-6])$/.exec(e.code);
     const pos = digit ? digit[1] - 1 : e.key.length === 1 ? LETTERS.indexOf(e.key.toUpperCase()) : -1;
-    if (pos < 0 || pos >= it.ord.length || it.done) return;
-    e.preventDefault();
+    if (pos < 0 || pos >= it.ord.length) return;
     const index = it.ord[pos];
-    toggleOption(index);
+    if (it.done && !whyText(QUESTIONS.get(it.id), index)) return;
+    e.preventDefault();
+    if (it.done) toggleWhy(it, index);
+    else toggleOption(index);
     app.querySelector('[data-key="opt-' + index + '"]')?.focus({ preventScroll: true });
   }
 
