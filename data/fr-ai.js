@@ -93,7 +93,7 @@ Object.assign(window.SP_FR, {
         "Le nombre de langues dans lesquelles l'interface est traduite",
         "La longueur des prompts que les utilisateurs écrivent d'habitude"] },
   a21: { q: "Une Scrum Team utilise dans son produit un contenu généré par IA, qui se révèle faux. Dans Scrum, qui est redevable ?",
-    o: ["Les personnes qui l'ont utilisé : la redevabilité ne se transfère pas à un outil d'IA",
+    o: ["La Scrum Team qui l'a utilisé : la redevabilité ne se transfère pas à un outil d'IA",
         "Le fournisseur de l'outil d'IA, puisque c'est l'outil qui a produit le contenu",
         "Personne, puisque l'erreur a été commise par une machine et non par une personne",
         "L'outil d'IA lui-même, qu'il faut réentraîner jusqu'à ce qu'il ne fasse plus d'erreurs"] },

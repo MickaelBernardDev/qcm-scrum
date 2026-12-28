@@ -158,7 +158,7 @@ window.SP_BANKS.ai = [
     ref: "What Is Algorithmic Bias? (IBM)" },
 
   { id: "a21", cat: "ai_ethics", src: "scrumorg", q: "A Scrum Team uses AI-generated content in its product, and the content turns out to be wrong. Within Scrum, who is accountable?",
-    o: ["The people who used it: accountability is not transferred to an AI tool",
+    o: ["The Scrum Team that used it: accountability is not transferred to an AI tool",
         "The provider of the AI tool, since the tool produced the content",
         "Nobody, since the error was made by a machine and not by a person",
         "The AI tool itself, which has to be retrained until it stops making errors"], a: [0],
